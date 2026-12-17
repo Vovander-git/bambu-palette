@@ -4,39 +4,42 @@
  "items": [
   {
    "group": "Generic PLA",
-   "line": "Generic PLA",
-   "name": "Elegoo",
-   "code": "—",
-   "hex": "#663300",
+   "line": "PLA Plus",
+   "name": "Brown",
+   "code": "50.203.0310",
+   "hex": "#8B5A3C",
    "g": 950,
    "total": 1000,
    "slot": "",
    "vendor": "Elegoo",
-   "note": "Elegoo"
+   "note": "Elegoo",
+   "bsHex": "#663300"
   },
   {
    "group": "Generic PLA",
-   "line": "Generic PLA",
-   "name": "Elegoo",
-   "code": "—",
-   "hex": "#FFFF00",
+   "line": "PLA",
+   "name": "Yellow",
+   "code": "50.203.0044",
+   "hex": "#F2DA00",
    "g": 900,
    "total": 1000,
    "slot": "",
    "vendor": "Elegoo",
-   "note": "Elegoo"
+   "note": "Elegoo",
+   "bsHex": "#FFFF00"
   },
   {
    "group": "Generic PLA",
-   "line": "Generic PLA",
-   "name": "Elegoo",
-   "code": "—",
-   "hex": "#6600CC",
+   "line": "PLA",
+   "name": "Purple",
+   "code": "50.203.0105",
+   "hex": "#6B4FB3",
    "g": 950,
    "total": 1000,
    "slot": "",
    "vendor": "Elegoo",
-   "note": "Elegoo"
+   "note": "Elegoo",
+   "bsHex": "#6600CC"
   },
   {
    "group": "Generic PLA",
