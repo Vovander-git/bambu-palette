@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Палитра Bambu Lab</title>
+<title>Палитра филаментов</title>
 <meta name="claude:search" content="Справочник цветов филамента Bambu Lab: PLA Lite, PLA Basic, PLA Matte, PETG HF, PETG Basic, PETG Translucent, PLA Silk+ и PLA Metal. Сетка цветных образцов с кодами и HEX, фильтр по линейке и оттенку, поиск, копирование номера по клику, ссылки на поиск в Ozon и Wildberries и раздел «Склад» с катушками и остатками — снимком из менеджера филаментов Bambu Studio. Похоже на каталог образцов или веер цветов.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,8 +61,8 @@ h2 small{font-size:14px;font-weight:400;color:var(--mute)}
 footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
 #hues,.srow{margin-top:8px}
 .fb,.sh,.lbl,.sf,.sum,.scrim{display:none}
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-top:18px}
-.tabs button{border:0;border-radius:10px;min-height:40px;padding:0 18px;font-weight:600;background:none}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-top:18px}
+.tabs button{border:0;border-radius:10px;min-height:40px;padding:0 16px;font-weight:600;background:none}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tabs em{font-style:normal;opacity:.65;margin-left:4px}
 button.own{border-color:#1f9d55;color:#1f9d55}
@@ -172,9 +172,9 @@ body.cloud .buy{grid-template-columns:1fr 1fr}body.cloud .buy .pl,body.cloud .ed
 <body>
 
 <div class="band"><div class="wrap">
-<h1>Палитра филаментов Bambu Lab</h1>
-<p class="lead">Восемь линеек в одном месте: PLA Lite, Basic, Matte, металлики и три вида PETG. Нажмите на образец, чтобы скопировать его номер (например, 16103), или сразу найдите катушку на Ozon и Wildberries.</p>
-<div class="tabs" role="tablist"><button role="tab" id="tc" aria-selected="true">Каталог</button><button role="tab" id="ts" aria-selected="false">Склад<em id="tsn"></em></button></div>
+<h1>Палитра филаментов</h1>
+<p class="lead" id="lead"></p>
+<div class="tabs" role="tablist"><button role="tab" id="tc" aria-selected="true">Bambu Lab</button><button role="tab" id="te" aria-selected="false">Elegoo</button><button role="tab" id="ts" aria-selected="false">Склад<em id="tsn"></em></button></div>
 </div></div>
 <div id="stock" hidden><div class="band" style="padding-top:0"><div class="wrap" id="stw"></div></div></div>
 <div id="cat">
@@ -195,7 +195,7 @@ body.cloud .buy{grid-template-columns:1fr 1fr}body.cloud .buy .pl,body.cloud .ed
 
 <div class="band" style="padding-top:0"><div class="wrap">
 <div id="out"></div>
-<footer>HEX — из официальных таблиц Bambu Lab, кроме PLA Lite и отмеченных <span class="ap">≈</span>: там оттенок примерный. Код — номер филамента Bambu. Матовые, шёлковые и полупрозрачные пластики вживую выглядят иначе, чем на экране. Состав линеек — на декабрь 2026, в России набор может быть меньше.</footer>
+<footer id="foot"></footer>
 </div></div>
 </div>
 <div class="toast" id="t" role="status"><span id="tm"></span><button id="tu" hidden>Отменить</button></div>
@@ -221,6 +221,21 @@ const L=[
 {id:"petgt",n:"PETG Translucent",d:"Полупрозрачный PETG для светильников и декора.",f:"tr",c:[
 ["Прозрачный","Clear","32101","#FFFFFF",0,"w"],["Серый","Translucent Gray","32100","#8E8E8E",0,"w"],["Коричневый","Translucent Brown","32800","#C9A381",0,"b"],["Розовый","Translucent Pink","32200","#F9C1BD",0,"r"],["Оранжевый","Translucent Orange","32300","#FF911A",0,"o"],["Оливковый","Translucent Olive","32500","#748C45",0,"g"],["Бирюзовый","Translucent Teal","32501","#77EDD7",0,"g"],["Голубой","Translucent Light Blue","32600","#61B0FF",0,"u"],["Фиолетовый","Translucent Purple","32700","#D6ABFF",0,"p"]]}
 ];
+const EC={"Black":["Чёрный","#1A1A1A","w"],"White":["Белый","#F5F5F2","w"],"Grey":["Серый","#8C8C8C","w"],"Neon Green":["Неоново-зелёный","#5BE33B","g"],"Dark Blue":["Тёмно-синий","#1F3A93","u"],"Red":["Красный","#D32F2F","r"],"Yellow":["Жёлтый","#F7D417","o"],"Orange":["Оранжевый","#F57C1F","o"],"Pink":["Розовый","#F48FB1","r"],"Purple":["Фиолетовый","#7B3FA0","p"],"Translucent":["Прозрачный","#E8EEF0","w"],"Transparent":["Прозрачный","#E8EEF0","w"],"Sky Blue":["Небесно-голубой","#5DADE2","u"],"Sea Green":["Морской зелёный","#2E8B57","g"],"Space Grey":["Космический серый","#4A4D50","w"],"Wood color":["Древесный","#C19A6B","b"],"Brown":["Коричневый","#6B4226","b"],"Beige":["Бежевый","#E8D5B0","b"],"Ocean Blue":["Океанский синий","#1565A6","u"],"Mango Yellow":["Манго","#FFB627","o"],"Olive Green":["Оливковый","#6B7A2E","g"],"Teal Green":["Бирюзово-зелёный","#00897B","g"],"Bone White":["Костяной белый","#E6DFCF","w"],"Porcelain White":["Фарфоровый белый","#F2F0EA","w"],"Pumpkin Orange":["Тыквенный","#E8701A","o"],"Sakura Pink":["Сакура","#F7B7C8","r"],"Cherry Red":["Вишнёвый","#9E1B32","r"],"Chocolate Brown":["Шоколадный","#4E2E1E","b"],"Coffee Brown":["Кофейный","#6F4E37","b"],"Chestnut Black":["Каштаново-чёрный","#2B1D17","b"],"Midnight Black":["Полночный чёрный","#121418","w"],"Oak Wood Color":["Дубовый","#B08850","b"],"True Green":["Насыщенный зелёный","#1E9E3A","g"],"Lavender Purple":["Лавандовый","#B39DDB","p"],"Burgundy Red":["Бордовый","#7A1F2B","r"],"Cold White":["Холодный белый","#F4F8FB","w"],"Light Blue":["Светло-голубой","#9CC9EB","u"],"Green":["Зелёный","#2FA84F","g"],"Blue":["Синий","#1E5BC6","u"],"Dark Purple":["Тёмно-фиолетовый","#4A235A","p"],"True Red":["Ярко-красный","#C8102E","r"],"Magenta":["Пурпурный","#D0168A","r"],"Skin":["Телесный","#F1C6A7","b"],"Gold":["Золотой","#C9A227","m"],"Silver":["Серебристый","#B8BCC0","m"],
+"Matte Black":["Чёрный матовый","#222222","w"],"Matte White":["Белый матовый","#EDEDEA","w"],"Slate Grey":["Сланцево-серый","#5F6A72","w"],"Ruby Red":["Рубиновый","#9B1B30","r"],"Navy Blue":["Тёмно-синий","#1F2A55","u"],"Sunshine Yellow":["Солнечно-жёлтый","#FFD23F","o"],"Ice Blue":["Ледяной голубой","#BFE3F2","u"],"Mint Green":["Мятный","#98D8B5","g"],"Earth Brown":["Землисто-коричневый","#7A5A3A","b"],
+"Silk Gold":["Золото","#D4A017","m"],"Silk Silver":["Серебро","#C0C4C8","m"],"Silk Copper":["Медь","#B87333","m"],"Silk White":["Белый шёлк","#F2F2EE","w"],"Silk Black":["Чёрный шёлк","#1C1C1C","w"],"Silk Sky Blue":["Небесно-голубой","#5FB4E8","u"],"Silk Coral Pink":["Коралловый","#F08080","r"],"Silk Mint Green":["Мятный","#7ED6B0","g"],"Silk Holly Green":["Тёмно-зелёный","#1E6B3A","g"],"Silk True Red":["Красный","#C8102E","r"],"Silk Sakura Pink":["Сакура","#F4B6C8","r"],"Silk Peach Pink":["Персиковый","#F7B5A0","r"],"Silk Golden Yellow":["Золотисто-жёлтый","#F2C230","m"],"Silk Liquid Gold":["Жидкое золото","#E0B040","m"],"Silk Bluish Purple":["Сине-фиолетовый","#6A5ACD","p"]};
+const el=(id,n,s,d,f,names)=>({id,n,s,d,f,b:"elegoo",c:names.split("|").map(e=>[EC[e][0],e,"—",EC[e][1],1,EC[e][2]])});
+L.push(
+el("epla","PLA","Elegoo PLA","Базовый PLA Elegoo, глянцевый.","","Black|White|Grey|Neon Green|Dark Blue|Red|Yellow|Orange|Pink|Purple|Translucent|Sky Blue|Sea Green|Space Grey|Wood color|Brown|Beige|Ocean Blue|Mango Yellow|Olive Green|Teal Green|Bone White|Porcelain White|Pumpkin Orange|Sakura Pink|Cherry Red|Chocolate Brown|Coffee Brown|Chestnut Black|Midnight Black|Oak Wood Color|True Green|Lavender Purple|Burgundy Red|Cold White|Light Blue|Green|Blue|Dark Purple|True Red"),
+el("eplus","PLA Plus","Elegoo PLA+","PLA+ — прочнее и менее хрупкий, чем обычный PLA.","","Black|White|Grey|Green|Blue|Red|Yellow|Orange|Sky Blue|Space Grey|Purple|Beige|Sea Green|Translucent|Pink|Wood color|Brown|Oak Wood Color|Mango Yellow|True Green|Bone White|Pumpkin Orange|Sakura Pink|Chocolate Brown|Coffee Brown|Chestnut Black|Midnight Black|Ocean Blue|Olive Green|Teal Green|Porcelain White|Lavender Purple|Cherry Red|Magenta|True Red|Skin|Gold"),
+el("ematte","PLA Matte","Elegoo PLA Matte","Матовая поверхность, слои почти не видны.","mt","Matte Black|Matte White|Slate Grey|Ruby Red|Navy Blue|Teal Green|Sunshine Yellow|Lavender Purple|Sakura Pink|Ice Blue|Beige|Mint Green|Earth Brown|Orange"),
+el("esilk","PLA Silk","Elegoo PLA Silk","Шёлковый блеск. Здесь только одноцветные; двух- и трёхцветные Silk и градиенты не включены.","sk","Silk Gold|Silk Silver|Silk Copper|Silk Liquid Gold|Silk Golden Yellow|Silk White|Silk Black|Silk True Red|Silk Coral Pink|Silk Sakura Pink|Silk Peach Pink|Silk Mint Green|Silk Holly Green|Silk Sky Blue|Silk Bluish Purple"),
+el("erplus","Rapid PLA Plus","Elegoo Rapid PLA+","PLA+ для быстрой печати.","","Black|White|Grey|Green|Blue|Red|Yellow|Orange|Silver|Brown|Beige|Ocean Blue|Mango Yellow|Teal Green|True Green|Sakura Pink|Chocolate Brown|Coffee Brown|Chestnut Black|Midnight Black|Oak Wood Color|Olive Green|Bone White|Porcelain White|Pumpkin Orange|Lavender Purple|Skin|Gold"),
+el("epetg","Rapid PETG","Elegoo Rapid PETG","PETG для быстрой печати: прочнее PLA, не боится влаги и тепла.","","Grey|Black|White|Red|Blue|Green|Yellow|Orange|Brown|Transparent|Beige|Space Grey"));
+L.forEach(l=>{if(!l.b)l.b="bambu"});
+const BR={bambu:{lead:"Восемь линеек Bambu Lab: PLA Lite, Basic, Matte, металлики и три вида PETG. Нажмите на образец, чтобы скопировать его номер (например, 16103), или сразу найдите катушку на Ozon и Wildberries.",foot:'HEX — из официальных таблиц Bambu Lab, кроме PLA Lite и отмеченных <span class="ap">≈</span>: там оттенок примерный. Код — номер филамента Bambu. Матовые, шёлковые и полупрозрачные пластики вживую выглядят иначе, чем на экране. Состав линеек — на декабрь 2026, в России набор может быть меньше.'},
+elegoo:{lead:"Шесть линеек Elegoo: PLA, PLA+, Matte, Silk, Rapid PLA+ и Rapid PETG. Номеров у Elegoo нет — нажмите на образец, чтобы скопировать HEX (пригодится при добавлении катушки в Bambu Studio), или найдите катушку на Ozon и Wildberries.",foot:'Названия цветов — из официального магазина Elegoo (декабрь 2026). Elegoo не публикует HEX, поэтому все оттенки примерные <span class="ap">≈</span>, подобраны по названию. Если при добавлении катушки в Bambu Studio взять HEX отсюда, она подсветится в каталоге как «в наличии». В России набор цветов может быть меньше.'}};
+let brand=location.hash==="#elegoo"?"elegoo":"bambu";
 const H=[["all","Все оттенки",""],["m","Металлики","linear-gradient(135deg,#F4A925,#C8C8C8)"],["w","Белые, серые, чёрные","#9b9b9b"],["b","Бежевые и коричневые","#AE835B"],["r","Красные и розовые","#DE4343"],["o","Оранжевые и жёлтые","#FF9016"],["g","Зелёные","#00AE42"],["u","Голубые и синие","#0078BF"],["p","Фиолетовые","#5E43B7"]];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const $=id=>document.getElementById(id);
@@ -274,7 +289,7 @@ async function cloudGo(){
  b.textContent="Подключаю…";const[c,j]=await api({action:"login",email:e,code:$("cc").value},true);b.disabled=false;b.textContent="Войти";
  if(c===200){closeM();apply(j);toast(`Bambu Cloud подключён: ${S.length} ${sp(S.length)}`)}
  else $("cerr").textContent=j.message||"Не удалось войти"}
-function calc(){own={};S.forEach(x=>{if(x.code&&x.code!=="—"){const o=own[x.code]||(own[x.code]={n:0,g:0});o.n++;o.g+=x.g}})}
+function calc(){own={};S.forEach(x=>{const k=x.code&&x.code!=="—"?x.code:/^#[0-9a-f]{6}$/i.test(x.hex)?x.hex.toUpperCase():"";if(k){const o=own[k]||(own[k]={n:0,g:0});o.n++;o.g+=x.g}})}
 function q4(x){return encodeURIComponent(x.code!=="—"?"Bambu Lab "+x.code:(/elegoo/i.test(x.name)?"Elegoo "+x.line:x.line+" "+x.name))}
 function stock(){
  const tot=S.reduce((a,x)=>a+x.g,0),low=S.filter(x=>x.g<LOW).length;const V=SF=="low"?S.filter(x=>x.g<LOW):S;
@@ -357,26 +372,27 @@ function exportJSON(){const a=document.createElement("a");a.href=URL.createObjec
 let only=false;
 let line=["all"],hue="all";
 try{const s=JSON.parse(localStorage.getItem("bbl")||"{}");if(s.line)line=s.line;if(s.hue)hue=s.hue}catch(e){}
+line=line.filter(id=>id==="all"||L.some(l=>l.id===id&&l.b===brand));if(!line.length)line=["all"];
 function bars(){
- $("lines").innerHTML=`<button class="own" id="ownb" aria-pressed="${only}">✓ В наличии</button>`+[["all","Все линейки"],...L.map(l=>[l.id,l.n])].map(([id,n])=>`<button data-l="${id}" aria-pressed="${line.includes(id)}">${n}</button>`).join("");
+ $("lines").innerHTML=`<button class="own" id="ownb" aria-pressed="${only}">✓ В наличии</button>`+[["all","Все линейки"],...L.filter(l=>l.b===brand).map(l=>[l.id,l.n])].map(([id,n])=>`<button data-l="${id}" aria-pressed="${line.includes(id)}">${n}</button>`).join("");
  $("hues").innerHTML=H.map(([id,n,c])=>`<button data-h="${id}" aria-pressed="${hue===id}">${c?`<span class="dot" style="background:${c}"></span>`:""}${n}</button>`).join("");
 }
 function render(){
  const q=$("q").value.trim().toLowerCase();let total=0;
- const html=L.filter(l=>line.includes("all")||line.includes(l.id)).map(l=>{
+ const html=L.filter(l=>l.b===brand&&(line.includes("all")||line.includes(l.id))).map(l=>{
   const cs=l.c.filter(x=>(hue==="all"||x[5]===hue||(hue==="m"&&l.id==="metal"))&&(!q||(x.join(" ")+" "+l.n).toLowerCase().includes(q))&&(!only||own[x[2]]));
   total+=cs.length;if(!cs.length)return"";
   return `<section><h2>${l.n}<small>${cs.length} из ${l.c.length} цветов</small></h2><p class="note">${l.d}</p><div class="g">${cs.map(x=>{
-   const clear=x[1]==="Clear";
-   const q=encodeURIComponent("Bambu Lab "+(x[2]==='—'?l.n+" "+x[1]:x[2]));
-   const o=own[x[2]];
-   return `<div class="c${o?" on":""}"><button class="cb" data-code="${x[2]==='—'?x[3]:x[2]}" aria-label="${esc(x[0])}, ${x[2]==='—'?x[3]:x[2]}, скопировать"><div class="s ${l.f}" style="background-color:${x[3]}${clear?";opacity:.5":""}">${o?`<span class="have">${o.n>1?o.n+" шт · ":""}${o.g} г</span>`:""}</div><div class="i"><div class="n">${esc(x[0])}</div><div class="e">${esc(x[1])}</div><div class="k"><span>${x[2]}</span><b>${clear?"прозрачный":x[3]}${x[4]?' <span class="ap">≈</span>':""}</b></div></div></button><div class="buy"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="pl" data-add="${x.i}" aria-label="Добавить ${esc(x[0])} на склад" title="Добавить на склад">+</button></div></div>`}).join("")}</div></section>`}).join("");
+   const clear=/^(Clear|Translucent|Transparent)$/.test(x[1]);
+   const q=encodeURIComponent(l.b==="elegoo"?l.s+" "+x[1].replace(/^(Matte|Silk) /,""):"Bambu Lab "+(x[2]==='—'?l.n+" "+x[1]:x[2]));
+   const o=own[x[2]!=="—"?x[2]:"#"+x[3].slice(1).toUpperCase()];
+   return `<div class="c${o?" on":""}"><button class="cb" data-code="${x[2]==='—'?x[3]:x[2]}" aria-label="${esc(x[0])}, ${x[2]==='—'?x[3]:x[2]}, скопировать"><div class="s ${l.f}" style="background-color:${x[3]}${clear?";opacity:.5":""}">${o?`<span class="have">${o.n>1?o.n+" шт · ":""}${o.g} г</span>`:""}</div><div class="i"><div class="n">${esc(x[0])}</div><div class="e">${esc(x[1])}</div><div class="k"><span>${l.b==="elegoo"?"Elegoo":x[2]}</span><b>${clear?"прозрачный":x[3]}${x[4]?' <span class="ap">≈</span>':""}</b></div></div></button><div class="buy"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="pl" data-add="${x.i}" aria-label="Добавить ${esc(x[0])} на склад" title="Добавить на склад">+</button></div></div>`}).join("")}</div></section>`}).join("");
  $("out").innerHTML=html||`<p class="empty">${only?"Таких катушек на складе нет. Снимите «В наличии» или другие фильтры.":"Ничего не найдено. Попробуйте другое слово или сбросьте фильтры."}</p>`;
  $("cnt").textContent=`Показано цветов: ${total}`;
  const act=(line.includes("all")?0:line.length)+(hue==="all"?0:1)+(only?1:0);
  $("fc").textContent=act||"";
  $("ok").textContent=`Показать ${total}`;
- const ln=line.includes("all")?"Все линейки":L.filter(l=>line.includes(l.id)).map(l=>l.n).join(", ");
+ const ln=line.includes("all")?"Все линейки":L.filter(l=>l.b===brand&&line.includes(l.id)).map(l=>l.n).join(", ");
  $("sum").textContent=`${total} цв. · ${only?"в наличии · ":""}${ln} · ${H.find(h=>h[0]===hue)[1]}`;
  try{localStorage.setItem("bbl",JSON.stringify({line,hue}))}catch(e){}
 }
@@ -418,6 +434,7 @@ document.addEventListener("click",e=>{
  if(b.id==="rs"){line=["all"];hue="all";only=false;bars();render();return}
  if(b.id==="ownb"){only=!only;bars();render();return}
  if(b.id==="tc"){history.replaceState(null,"",location.pathname+location.search);return view()}
+ if(b.id==="te"){location.hash="elegoo";return view()}
  if(b.id==="ts"){location.hash="sklad";return view()}
  if(b.dataset.l){const id=b.dataset.l;if(id==="all")line=["all"];else{line=line.filter(x=>x!=="all");line=line.includes(id)?line.filter(x=>x!==id):[...line,id];if(!line.length)line=["all"]}bars();render()}
  else if(b.dataset.h){hue=b.dataset.h;bars();render()}
@@ -425,7 +442,9 @@ document.addEventListener("click",e=>{
   try{navigator.clipboard.writeText(h).then(()=>toast(`Скопировано: ${h}`),()=>toast(`Номер: ${h}`))}catch(err){toast(`Номер: ${h}`)}}
 });
 $("q").addEventListener("input",render);
-function view(){const st=location.hash==="#sklad";$("stock").hidden=!st;$("cat").hidden=st;$("tc").setAttribute("aria-selected",!st);$("ts").setAttribute("aria-selected",st)}
+function view(){const st=location.hash==="#sklad",nb=location.hash==="#elegoo"?"elegoo":"bambu";$("stock").hidden=!st;$("cat").hidden=st;$("tc").setAttribute("aria-selected",!st&&nb==="bambu");$("te").setAttribute("aria-selected",!st&&nb==="elegoo");$("ts").setAttribute("aria-selected",st);
+ if(!st&&nb!==brand){brand=nb;line=["all"]}
+ if(!st){$("lead").textContent=BR[brand].lead;$("q").placeholder=brand==="elegoo"?"Поиск: золото, matte, синий…":"Поиск: золото, 10100, синий…";$("foot").innerHTML=BR[brand].foot;bars();render()}}
 addEventListener("hashchange",view);
 document.body.classList.add("cloud");calc();stock();bars();render();view();load();
 }
