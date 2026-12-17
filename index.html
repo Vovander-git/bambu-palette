@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Палитра Bambu Lab</title>
+<meta name="claude:search" content="Справочник цветов филамента Bambu Lab: PLA Lite, PLA Basic, PLA Matte, PETG HF, PETG Basic, PETG Translucent, PLA Silk+ и PLA Metal. Сетка цветных образцов с кодами и HEX, фильтр по линейке и оттенку, поиск, копирование номера по клику, ссылки на поиск в Ozon и Wildberries и раздел «Склад» с катушками и остатками — снимком из менеджера филаментов Bambu Studio. Похоже на каталог образцов или веер цветов.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#f2efe9);--mute:light-dark(#5d5852,#a8a198);--line:light-dark(#cfcac2,#3a3530);--acc:#c8371e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px}
+.lead{color:var(--mute);max-width:68ch;margin:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--line)}
+input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);flex:1 1 220px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+section{margin-top:28px}
+h2{font-size:22px;font-weight:800;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+h2 small{font-size:14px;font-weight:400;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:0 0 12px;max-width:80ch}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:block;width:100%;min-height:0;border-radius:14px}
+.c{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;cursor:default}.c .s,.c .i{width:100%}
+.cb{display:flex;flex-direction:column;flex:1;align-items:stretch;justify-content:flex-start;background:none;border:0;border-radius:0;padding:0;margin:0;width:100%;min-height:0;color:inherit;text-align:left;cursor:pointer}
+.cb:focus-visible{outline-offset:-3px}
+.buy{display:grid;grid-template-columns:1fr 1fr 44px;border-top:1px solid var(--line)}
+.buy a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+.buy a+a{border-left:1px solid var(--line)}
+.buy a:hover{background:light-dark(#f3f1ed,#2b2723)}
+.buy a:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.buy i{width:8px;height:8px;border-radius:50%;flex:none}
+.oz i{background:#005bff}.wb i{background:#cb11ab}
+.c:hover .s{filter:brightness(1.05)}
+.s{height:86px;position:relative;border-bottom:1px solid var(--line)}
+.s.tr::after{content:"";position:absolute;inset:0;background:inherit;opacity:.75}
+.s.tr{background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,#fff 25%,#fff 75%,#ccc 75%)!important;background-size:14px 14px;background-position:0 0,7px 7px}
+.s.mt{background-image:linear-gradient(120deg,rgba(255,255,255,.45),rgba(255,255,255,0) 40%,rgba(0,0,0,.25) 70%,rgba(255,255,255,.3))}
+.s.sk{background-image:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 60%)}
+.i{padding:8px 10px 10px}
+.n{font-weight:600;font-size:15px;line-height:1.25}
+.e{font-size:13px;color:var(--mute)}
+.k{font-size:13px;margin-top:4px;display:flex;justify-content:space-between;gap:6px}
+.k b{font-weight:600}
+.ap{color:var(--acc)}
+.empty{padding:40px 0;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+#hues,.srow{margin-top:8px}
+.fb,.sh,.lbl,.sf,.sum,.scrim{display:none}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-top:18px}
+.tabs button{border:0;border-radius:10px;min-height:40px;padding:0 18px;font-weight:600;background:none}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs em{font-style:normal;opacity:.65;margin-left:4px}
+button.own{border-color:#1f9d55;color:#1f9d55}
+button.own[aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.s .have{position:absolute;left:6px;top:6px;z-index:1;background:#1f9d55;color:#fff;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:999px}
+.c.on{border-color:#1f9d55;box-shadow:0 0 0 1px #1f9d55}
+#stock[hidden],#cat[hidden]{display:none!important}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 8px}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi .low b{color:var(--acc)}
+.snap{font-size:13px;color:var(--mute);margin:0 0 8px}
+.grp{margin-top:22px}
+.grp h3{font-size:18px;font-weight:800;margin:0 0 8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.grp h3 small{font-size:14px;font-weight:400;color:var(--mute)}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(120px,220px) auto;gap:6px 14px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.sw{width:40px;height:40px;border-radius:10px;border:1px solid var(--line)}
+.nm{font-weight:600;line-height:1.25}
+.sub{font-size:13px;color:var(--mute)}
+.ams{display:inline-block;font-size:12px;font-weight:600;padding:2px 7px;border-radius:999px;background:#1f9d55;color:#fff;margin-left:6px;vertical-align:1px}
+.rem{font-size:14px}.rem b{font-size:16px}
+.track{height:6px;border-radius:3px;background:light-dark(#ebe8e3,#34302b);margin-top:5px;overflow:hidden}
+.track i{display:block;height:100%;background:#1f9d55;border-radius:3px}
+.it.lo .track i{background:var(--acc)}.it.lo .rem b{color:var(--acc)}
+.rb{display:flex;gap:6px}
+.rb a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;min-height:36px;padding:0 10px;display:inline-flex;align-items:center;gap:5px}
+.rb a i{width:8px;height:8px;border-radius:50%}
+.rb .oz i{background:#005bff}.rb .wb i{background:#cb11ab}
+@media(max-width:700px){
+.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.it{grid-template-columns:40px minmax(0,1fr) auto;padding:10px 12px}
+.it .rb{grid-column:2/-1}
+.it .rmw{grid-column:3;grid-row:1}
+.rb a{min-height:34px}
+
+.lead{font-size:15px}
+.bar{padding-block:10px}
+.srow{margin-top:0;flex-wrap:nowrap}
+.srow input{flex:1 1 auto}
+.count{display:none}
+.fb{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;border-radius:12px;font-weight:600}
+.fb span:not(:empty){background:var(--acc);color:#fff;border-radius:999px;font-size:12px;line-height:18px;padding:0 7px}
+.sum{display:block;font-size:13px;color:var(--mute);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet{position:fixed;left:0;right:0;top:0;z-index:20;background:var(--panel);border-radius:0 0 20px 20px;max-height:62vh;max-height:62dvh;overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));transform:translateY(-105%);visibility:hidden;transition:transform .25s ease,visibility .25s;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+body.open .sheet{transform:none;visibility:visible}
+body.open{overflow:hidden}
+body.open .bar{z-index:21}
+.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:19;opacity:0;pointer-events:none;transition:opacity .25s}
+body.open .scrim{opacity:1;pointer-events:auto}
+.sh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:calc(-1*env(safe-area-inset-top,0px));background:var(--panel);padding:12px 0 6px;z-index:1}
+.sh b{font-size:18px}
+.grab{display:none;position:absolute;top:7px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--line)}
+.x{width:44px;height:44px;padding:0;border-radius:50%}
+.lbl{display:block;font-size:13px;color:var(--mute);margin:14px 0 8px}
+#hues{margin-top:0}
+.sheet button{min-height:44px}
+.sf{display:flex;gap:10px;position:sticky;bottom:0;background:var(--panel);padding:14px 0 16px;margin-top:8px}
+.sf::after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--line)}
+.sf button{flex:1;min-height:50px;border-radius:14px;font-weight:600}
+.sf .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+}
+.buy .pl{border:0;border-left:1px solid var(--line);border-radius:0;min-height:40px;padding:0;font-size:22px;line-height:1;background:none;color:#1f9d55;font-weight:400}
+.buy .pl:hover{background:light-dark(#eef8f1,#1c2a21)}
+.toast.btn{pointer-events:auto}
+.toast button{margin-left:12px;min-height:32px;padding:0 4px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline}
+.mo{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:max(6vh,16px) 16px 16px;overflow-y:auto}
+.mo[hidden]{display:none!important}
+body.mopen{overflow:hidden}
+.mp{background:var(--panel);color:var(--ink);border-radius:20px;width:100%;max-width:520px;padding:16px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:4px}.mh>b{font-size:18px;flex:1}
+.fl{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+.mp input:not([type=color]){width:100%;flex:none}
+.stp{display:flex;gap:8px}.stp input{text-align:center;flex:1!important;width:auto!important}.stp button{width:56px;font-size:22px;border-radius:12px;min-height:44px;flex:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px}
+input[type=color]{width:100%;height:44px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.sug{display:grid;gap:6px;margin-top:8px;max-height:300px;overflow-y:auto}
+.sg{display:flex;gap:10px;align-items:center;text-align:left;border-radius:12px;min-height:54px;padding:6px 10px;line-height:1.3}
+.sg small{color:var(--mute)}
+.sg .sw,.chip .sw,.mh .sw{width:34px;height:34px;flex:none;border-radius:9px}
+.chip{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.chip>div{flex:1;min-width:0}
+.lk{border:0;background:none;color:var(--acc);padding:0;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center}
+.mf{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.mf button{flex:1 1 auto;min-height:48px;border-radius:12px;font-weight:600}
+.mf .pri,.addb{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dang{color:var(--acc);border-color:var(--acc)}
+.err{color:var(--acc);font-size:14px;margin:8px 0 0;min-height:1em}
+.qk{margin-top:8px}.qk button{flex:1;border-radius:10px}
+.addb{min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;background:#1f9d55;border-color:#1f9d55;color:#fff}
+.sbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 12px}.sbar .snap{margin:0;flex:1 1 260px}
+.io{margin-top:20px}
+body.cloud .buy{grid-template-columns:1fr 1fr}body.cloud .buy .pl,body.cloud .ed{display:none}body.cloud .it{cursor:default}body.cloud .it:hover{background:none}
+.addb:disabled{opacity:.6}
+.it{cursor:pointer}.it:hover{background:light-dark(#faf9f7,#27231f)}
+.ed{font-size:13px;min-height:36px;padding:0 10px;border-radius:10px;font-weight:600}
+@media(max-width:700px){.mo{padding:0}.mp{border-radius:0 0 20px 20px;max-height:88vh;max-height:88dvh;overflow-y:auto;padding-top:calc(12px + env(safe-area-inset-top,0px))}.addb{flex:1 1 100%}.ed{min-height:34px}}
+@media(prefers-reduced-motion:reduce){.toast,.sheet,.scrim{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+<h1>Палитра филаментов Bambu Lab</h1>
+<p class="lead">Восемь линеек в одном месте: PLA Lite, Basic, Matte, металлики и три вида PETG. Нажмите на образец, чтобы скопировать его номер (например, 16103), или сразу найдите катушку на Ozon и Wildberries.</p>
+<div class="tabs" role="tablist"><button role="tab" id="tc" aria-selected="true">Каталог</button><button role="tab" id="ts" aria-selected="false">Склад<em id="tsn"></em></button></div>
+</div></div>
+<div id="stock" hidden><div class="band" style="padding-top:0"><div class="wrap" id="stw"></div></div></div>
+<div id="cat">
+
+<div class="band bar"><div class="wrap">
+<div id="sheet" class="sheet" role="dialog" aria-label="Фильтры">
+<div class="sh"><span class="grab"></span><b>Фильтры</b><button id="fx" class="x" aria-label="Закрыть">✕</button></div>
+<div class="lbl">Линейка</div>
+<div class="row" id="lines"></div>
+<div class="lbl">Оттенок</div>
+<div class="row" id="hues"></div>
+<div class="sf"><button id="rs">Сбросить</button><button id="ok" class="pri">Показать</button></div>
+</div>
+<div class="row srow"><input id="q" type="search" placeholder="Поиск: золото, 10100, синий…" autocomplete="off"><button id="fb" class="fb" aria-expanded="false" aria-controls="sheet">Фильтры<span id="fc"></span></button><span class="count" id="cnt"></span></div>
+<div class="sum" id="sum"></div>
+</div></div>
+<div class="scrim" id="scrim"></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div id="out"></div>
+<footer>HEX — из официальных таблиц Bambu Lab, кроме PLA Lite и отмеченных <span class="ap">≈</span>: там оттенок примерный. Код — номер филамента Bambu. Матовые, шёлковые и полупрозрачные пластики вживую выглядят иначе, чем на экране. Состав линеек — на декабрь 2026, в России набор может быть меньше.</footer>
+</div></div>
+</div>
+<div class="toast" id="t" role="status"><span id="tm"></span><button id="tu" hidden>Отменить</button></div>
+<div class="mo" id="mo" hidden><div class="mp" id="mob" role="dialog" aria-modal="true" aria-label="Склад"></div></div>
+
+<script>
+{
+const L=[
+{id:"lite",n:"PLA Lite",d:"Бюджетный PLA, матовый, 210 °C.",f:"mt",c:[
+["Белый","White","16103","#F4F4F0",1,"w"],["Чёрный","Black","16100","#1E1E1E",1,"w"],["Серый","Gray","16101","#9A9C9E",1,"w"],["Тёмно-серый","Dark Gray","16102","#545658",1,"w"],["Бежевый","Matte Beige","16700","#D9C8A9",1,"b"],["Какао","Cocoa Brown","16800","#6B4A36",1,"b"],["Красный","Red","16200","#C8282C",1,"r"],["Оранжевый","Orange","16301","#F07A1E",1,"o"],["Жёлтый","Yellow","16400","#F5D320",1,"o"],["Подсолнечный","Sunflower Yellow","16401","#F6B21B",1,"o"],["Зелёный","Green","16501","#2FA84F",1,"g"],["Голубой","Cyan","16600","#1BA3D6",1,"u"],["Синий","Blue","16601","#1F4FA8",1,"u"]]},
+{id:"basic",n:"PLA Basic",d:"Основной PLA, глянцевый, 220 °C.",f:"",c:[
+["Нефритово-белый","Jade White","10100","#FFFFFF",0,"w"],["Светло-серый","Light Gray","10104","#D1D3D5",0,"w"],["Серебристый","Silver","10102","#A6A9AA",0,"m"],["Серый","Gray","10103","#8E9089",0,"w"],["Сине-серый","Blue Grey","10602","#5B6579",0,"w"],["Тёмно-серый","Dark Gray","10105","#545454",0,"w"],["Чёрный","Black","10101","#000000",0,"w"],["Бежевый","Beige","10201","#F7E6DE",0,"b"],["Золотой","Gold","10401","#E4BD68",0,"m"],["Бронзовый","Bronze","10801","#847D48",0,"m"],["Коричневый","Brown","10800","#9D432C",0,"b"],["Какао","Cocoa Brown","10802","#6F5034",0,"b"],["Красный","Red","10200","#C12E1F",0,"r"],["Бордовый","Maroon Red","10205","#9D2235",0,"r"],["Пурпурный","Magenta","10202","#EC008C",0,"r"],["Розовый","Pink","10203","#F55A74",0,"r"],["Ярко-розовый","Hot Pink","10204","#F5547C",0,"r"],["Оранжевый","Orange","10300","#FF6A13",0,"o"],["Тыквенный","Pumpkin Orange","10301","#FF9016",0,"o"],["Подсолнечный","Sunflower Yellow","10402","#FEC600",0,"o"],["Жёлтый","Yellow","10400","#F4EE2A",0,"o"],["Ярко-зелёный","Bright Green","10503","#BECF00",0,"g"],["Bambu Green","Bambu Green","10501","#00AE42",0,"g"],["Омела","Mistletoe Green","10502","#3F8E43",0,"g"],["Бирюзовый","Turquoise","10605","#00B1B7",0,"u"],["Голубой","Cyan","10603","#0086D6",0,"u"],["Кобальтовый","Cobalt Blue","10604","#0056B8",0,"u"],["Синий","Blue","10601","#0A2989",0,"u"],["Фиолетовый","Purple","10700","#5E43B7",0,"p"],["Индиго","Indigo Purple","10701","#482960",0,"p"]]},
+{id:"matte",n:"PLA Matte",d:"Матовый PLA, слои почти не видны, 220 °C.",f:"mt",c:[
+["Слоновая кость","Ivory White","11100","#FFFFFF",0,"w"],["Костяной белый","Bone White","11103","#CBC6B8",0,"w"],["Пепельно-серый","Ash Gray","11102","#9B9EA0",0,"w"],["Серый Нардо","Nardo Gray","11104","#757575",0,"w"],["Угольный","Charcoal","11101","#000000",0,"w"],["Пустынный беж","Desert Tan","11401","#E8DBB7",0,"b"],["Латте","Latte Brown","11800","#D3B7A7",0,"b"],["Карамель","Caramel","11803","#AE835B",0,"b"],["Терракота","Terracotta","11203","#B15533",0,"b"],["Тёмно-коричневый","Dark Brown","11801","#7D6556",0,"b"],["Тёмный шоколад","Dark Chocolate","11802","#4D3324",0,"b"],["Сакура","Sakura Pink","11201","#E8AFCF",0,"r"],["Алый","Scarlet Red","11200","#DE4343",0,"r"],["Тёмно-красный","Dark Red","11202","#BB3D43",0,"r"],["Сливовый","Plum","11204","#950051",0,"r"],["Сиреневый","Lilac Purple","11700","#AE96D4",0,"p"],["Мандариновый","Mandarin Orange","11300","#F99963",0,"o"],["Лимонный","Lemon Yellow","11400","#F7D959",0,"o"],["Яблочный","Apple Green","11502","#C2E189",0,"g"],["Травяной","Grass Green","11500","#61C680",0,"g"],["Тёмно-зелёный","Dark Green","11501","#68724D",0,"g"],["Ледяной голубой","Ice Blue","11601","#A3D8E1",0,"u"],["Небесный","Sky Blue","11603","#56B7E6",0,"u"],["Морской синий","Marine Blue","11600","#0078BF",0,"u"],["Тёмно-синий","Dark Blue","11602","#042F56",0,"u"]]},
+{id:"silk",n:"PLA Silk+",d:"Шёлковый блеск, «как хром». Главные металлики: золото, серебро, розовое золото.",f:"sk",c:[
+["Золото","Gold","13405","#F4A925",0,"m"],["Серебро","Silver","13109","#C8C8C8",0,"m"],["Розовое золото","Rose Gold","13206","#BA9594",0,"m"],["Шампань","Champagne","13404","#F3CFB2",0,"m"],["Титановый серый","Titan Gray","13108","#5F6367",0,"m"],["Белый","White","13110","#FFFFFF",0,"w"],["Карамельно-красный","Candy Red","—","#D02727",0,"r"],["Розовый","Pink","—","#F7ADA6",0,"r"],["Карамельно-зелёный","Candy Green","—","#018814",0,"g"],["Мятный","Mint","—","#96DCB9",0,"g"],["Голубой","Baby Blue","—","#A8C6EE",0,"u"],["Синий","Blue","—","#008BDA",0,"u"],["Фиолетовый","Purple","13702","#8671CB",0,"p"]]},
+{id:"metal",n:"PLA Metal",d:"Металлическая фактура и блеск без металлического наполнителя.",f:"sk",c:[
+["Иридиевое золото","Iridium Gold Metallic","13400","#B39B84",0,"m"],["Медно-коричневый","Copper Brown Metallic","13800","#AA6443",0,"m"],["Железный серый","Iron Gray Metallic","13100","#43403D",0,"m"],["Оксидный зелёный","Oxide Green Metallic","13500","#1D7C6A",0,"m"],["Кобальтовый синий","Cobalt Blue Metallic","13600","#39699E",0,"m"]]},
+{id:"petghf",n:"PETG HF",d:"Быстрый PETG, до 2× скорости обычного. Сушить перед печатью.",f:"",c:[
+["Белый","White","33100","#FFFFFF",0,"w"],["Серый","Gray","33101","#ADB1B2",0,"w"],["Тёмно-серый","Dark Gray","33103","#515151",0,"w"],["Чёрный","Black","33102","#000000",0,"w"],["Кремовый","Cream","33401","#F9DFB9",0,"b"],["Арахисовый","Peanut Brown","33801","#875718",0,"b"],["Красный","Red","33200","#EB3A3A",0,"r"],["Оранжевый","Orange","33300","#F75403",0,"o"],["Жёлтый","Yellow","33400","#FFD00B",0,"o"],["Лаймовый","Lime Green","33501","#6EE53C",0,"g"],["Зелёный","Green","33500","#00AE42",0,"g"],["Лесной зелёный","Forest Green","33502","#39541A",0,"g"],["Озёрный синий","Lake Blue","33601","#1F79E5",0,"u"],["Синий","Blue","33600","#002E96",0,"u"]]},
+{id:"petgb",n:"PETG Basic",d:"Стандартный PETG, прочнее PLA и не боится влаги.",f:"",c:[
+["Белый","White","30106","#FFFFFF",0,"w"],["Серый","Gray","30107","#7F7E83",0,"w"],["Чёрный","Black","30105","#000000",0,"w"],["Тёмный беж","Dark Beige","30403","#DBC8B6",0,"b"],["Тёмно-коричневый","Dark Brown","30800","#4F2C1D",0,"b"],["Красный","Red","30201","#D6001C",0,"r"],["Ярко-розовый","Hot Pink","30702","#F277C6",0,"r"],["Оранжевый","Orange","30301","#FF671F",0,"o"],["Подсолнечный","Sunflower Yellow","30404","#FFB81C",0,"o"],["Жёлтый","Yellow","30402","#FCE300",0,"o"],["Ярко-зелёный","Bright Green","30504","#97D700",0,"g"],["Зелёный","Green","30502","#009639",0,"g"],["Сосновый","Pine Green","30503","#034638",0,"g"],["Туманно-синий","Misty Blue","30108","#688197",0,"u"],["Navy Blue","Navy Blue","30604","#0086D6",0,"u"],["Ярко-синий","Reflex Blue","30603","#001489",0,"u"],["Фиолетовый","Purple","30701","#8A75D1",0,"p"]]},
+{id:"petgt",n:"PETG Translucent",d:"Полупрозрачный PETG для светильников и декора.",f:"tr",c:[
+["Прозрачный","Clear","32101","#FFFFFF",0,"w"],["Серый","Translucent Gray","32100","#8E8E8E",0,"w"],["Коричневый","Translucent Brown","32800","#C9A381",0,"b"],["Розовый","Translucent Pink","32200","#F9C1BD",0,"r"],["Оранжевый","Translucent Orange","32300","#FF911A",0,"o"],["Оливковый","Translucent Olive","32500","#748C45",0,"g"],["Бирюзовый","Translucent Teal","32501","#77EDD7",0,"g"],["Голубой","Translucent Light Blue","32600","#61B0FF",0,"u"],["Фиолетовый","Translucent Purple","32700","#D6ABFF",0,"p"]]}
+];
+const H=[["all","Все оттенки",""],["m","Металлики","linear-gradient(135deg,#F4A925,#C8C8C8)"],["w","Белые, серые, чёрные","#9b9b9b"],["b","Бежевые и коричневые","#AE835B"],["r","Красные и розовые","#DE4343"],["o","Оранжевые и жёлтые","#FF9016"],["g","Зелёные","#00AE42"],["u","Голубые и синие","#0078BF"],["p","Фиолетовые","#5E43B7"]];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const SEED=[
+["Generic PLA","Generic PLA","Elegoo","—","#663300",950,""],["Generic PLA","Generic PLA","Elegoo","—","#FFFF00",900,""],["Generic PLA","Generic PLA","Elegoo","—","#6600CC",950,""],["Generic PLA","Generic PLA","Хамелеон сине-фиолетовый","—","#583FD0",900,""],
+["Bambu Lab PLA Basic","PLA Basic","Black","10101","#000000",310,""],["Bambu Lab PLA Basic","PLA Basic","Jade White","10100","#FFFFFF",250,""],["Bambu Lab PLA Basic","PLA Basic","Bambu Green","10501","#00AE42",380,""],["Bambu Lab PLA Basic","PLA Basic","Red","10200","#C12E1F",120,""],
+["Bambu Lab PETG Matte","PETG Matte","Red","35200","#D6001C",890,""],
+["Bambu Lab PETG Basic","PETG Basic","Gray","30107","#7F7E83",790,""],["Bambu Lab PETG Basic","PETG Basic","Black","30105","#000000",480,"A4"],
+["Bambu Lab PLA Lite","PLA Lite","White","16103","#FFFFFF",590,"A3"],["Bambu Lab PLA Lite","PLA Lite","Red","16200","#C6001A",1000,""],["Bambu Lab PLA Lite","PLA Lite","Black","16100","#000000",1000,""],["Bambu Lab PLA Lite","PLA Lite","Gray","16101","#999D9D",1000,""],["Bambu Lab PLA Lite","PLA Lite","Orange","16301","#FF671F",820,""],["Bambu Lab PLA Lite","PLA Lite","Blue","16601","#004EA8",470,"A2"],["Bambu Lab PLA Lite","PLA Lite","Gray","16101","#999D9D",570,""],
+["Bambu Lab PLA Matte","PLA Matte","Desert Tan","11401","#E8DBB7",1000,""]];
+const LOW=300,KLS="bbl-stock",KKEY="bbl-key";
+const uid=()=>Math.random().toString(36).slice(2,10);
+const toObj=x=>({id:uid(),group:x[0],line:x[1],name:x[2],code:x[3],hex:x[4],g:x[5],slot:x[6]||""});
+const ALL=[];L.forEach(l=>l.c.forEach(x=>{x.i=ALL.length;ALL.push({line:l.n,name:x[0],en:x[1],code:x[2],hex:x[3]})}));
+let S=[],mode="local",rev=0,upd="",own={},API="api/stock",cloud=null;
+S=SEED.map(toObj);mode="snap";upd="2026-12-17T17:16:00Z";
+const kg=g=>(g/1000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" кг";
+const sp=n=>n%10===1&&n%100!==11?"катушка":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"катушки":"катушек";
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function rgb(h){const n=parseInt(String(h).slice(1),16);return[n>>16&255,n>>8&255,n&255]}
+function enrich(x){if(!x.name)x.name="";if(x.code&&x.code!=="—")return x;if(!/^Bambu Lab /.test(x.group||""))return x;
+ const c=rgb(x.hex);let best=null,bd=1e9;ALL.forEach(a=>{if(a.line!==x.line||a.code==="—")return;const d=rgb(a.hex).reduce((s,v,i)=>s+(v-c[i])**2,0);if(d<bd){bd=d;best=a}});
+ if(best&&bd<70*70){x.code=best.code;if(!x.name)x.name=best.en}if(!x.name)x.name=x.hex;return x}
+const linked=()=>mode==="snap"||!!(cloud&&cloud.linked);
+function apply(j){mode="server";rev=j.rev||0;upd=j.synced||j.updated||"";if("cloud" in j)cloud=j.cloud;if(Array.isArray(j.items))S=j.items.map(enrich);document.body.classList.toggle("cloud",linked());refresh()}
+async function api(body,key){const h={"Content-Type":"application/json"};if(key){let k="";try{k=localStorage.getItem(KKEY)||""}catch(e){}h["X-Stock-Key"]=k}
+ let r,j={};try{r=await fetch(API,{method:"POST",headers:h,body:JSON.stringify(body)})}catch(e){return[0,{message:"Нет связи с сервером"}]}
+ try{j=await r.json()}catch(e){}return[r.status,j]}
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"только что":m<60?m+" мин назад":new Date(t).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})};
+async function sync(){const b=$("cref");if(b){b.disabled=true;b.textContent="Обновляю…"}
+ const[c,j]=await api({action:"sync"});
+ if(c===200){apply(j);toast(`Склад обновлён из Bambu Cloud: ${S.length} ${sp(S.length)}`)}
+ else{if(j.cloud)cloud=j.cloud;stock();toast(j.message||"Не удалось обновить склад");if(j.error==="relogin")cloudDlg()}
+}
+function cloudDlg(){
+ let hasKey=false;try{hasKey=!!localStorage.getItem(KKEY)}catch(e){}
+ if(linked()){openM(head("Bambu Cloud")+`<p class="snap" style="margin-top:4px">Подключён аккаунт <b>${esc(cloud.email||"")}</b>. Склад берётся из менеджера филаментов Bambu — добавляйте и правьте катушки в Bambu Studio или Bambu Handy, потом нажмите «Обновить» здесь.</p>
+<p class="err" id="cerr"></p><div class="mf"><button class="dang" id="cout">Отключить аккаунт</button><button class="pri" data-close>Готово</button></div>`);return}
+ openM(head("Подключить Bambu Cloud")+`<p class="snap" style="margin-top:4px">Сайт будет брать катушки и остатки из менеджера филаментов Bambu — того же, что в Bambu Studio и Handy. Пароль от Bambu не нужен: на почту придёт код для входа.</p>
+${hasKey?"":`<label class="fl" for="ck">Ключ сайта (из stock.php)</label><input id="ck" type="password" autocomplete="off">`}
+<label class="fl" for="ce">Email аккаунта Bambu Lab</label><input id="ce" type="email" autocomplete="email" inputmode="email" ${hasKey?"autofocus":""}>
+<div id="cs2" hidden><label class="fl" for="cc">Код из письма</label><input id="cc" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></div>
+<p class="err" id="cerr"></p><div class="mf"><button data-close>Отмена</button><button class="pri" id="cgo">Получить код</button></div>`)}
+async function cloudGo(){
+ const ck=$("ck");if(ck){const k=ck.value.trim();if(!k){$("cerr").textContent="Введите ключ сайта";return}try{localStorage.setItem(KKEY,k)}catch(e){}}
+ const e=$("ce").value.trim(),b=$("cgo");if(!e){$("cerr").textContent="Введите email";return}
+ b.disabled=true;$("cerr").textContent="";
+ if($("cs2").hidden){const[c,j]=await api({action:"sendcode",email:e},true);b.disabled=false;
+  if(c===200){$("cs2").hidden=false;b.textContent="Войти";$("cc").focus();$("cerr").textContent=""}
+  else{if(c===401&&j.error==="key"){try{localStorage.removeItem(KKEY)}catch(_){}return cloudDlg(),($("cerr").textContent="Ключ сайта не подошёл")}$("cerr").textContent=j.message||"Не удалось отправить код"}return}
+ b.textContent="Подключаю…";const[c,j]=await api({action:"login",email:e,code:$("cc").value},true);b.disabled=false;b.textContent="Войти";
+ if(c===200){closeM();apply(j);toast(`Bambu Cloud подключён: ${S.length} ${sp(S.length)}`)}
+ else $("cerr").textContent=j.message||"Не удалось войти"}
+function calc(){own={};S.forEach(x=>{if(x.code&&x.code!=="—"){const o=own[x.code]||(own[x.code]={n:0,g:0});o.n++;o.g+=x.g}})}
+function q4(x){return encodeURIComponent(x.code!=="—"?"Bambu Lab "+x.code:(/elegoo/i.test(x.name)?"Elegoo "+x.line:x.line+" "+x.name))}
+function stock(){
+ const tot=S.reduce((a,x)=>a+x.g,0),low=S.filter(x=>x.g<LOW).length,ams=S.filter(x=>x.slot).length;
+ const groups=[...new Set(S.map(x=>x.group))];
+ $("tsn").textContent=S.length;
+ const st=mode==="snap"?`Снимок из менеджера филаментов Bambu Studio${upd?` от ${new Date(upd).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}`:""}.`:linked()?`Из Bambu Cloud · ${esc(cloud.email||"")}${upd?` · обновлено ${ago(upd)}`:""}. Катушки добавляйте в Bambu Studio или Handy.`:mode==="server"?`Склад хранится на сервере и одинаков на всех устройствах${upd?` · обновлён ${ago(upd)}`:""}.`:`Изменения сохраняются только в этом браузере. Чтобы склад был общим для телефона и компьютера, разместите страницу вместе с серверной частью.`;
+ const act=mode==="snap"?"":linked()?`<button class="addb" id="cref">↻ Обновить из Bambu Cloud</button>`:`<button class="addb" id="addb">+ Добавить катушки</button>`;
+ const cl=mode==="server"?`<button class="lk" id="cset">${linked()?"Настройки Bambu Cloud":"Подключить Bambu Cloud"}</button>`:"";
+ $("stw").innerHTML=`<div class="sbar">${act}<span class="snap" id="sst">${st}</span>${cl}</div>
+<div class="kpi"><div><b>${S.length}</b><span>${sp(S.length)}</span></div><div><b>${kg(tot)}</b><span>общий остаток</span></div><div><b>${ams}</b><span>сейчас в AMS</span></div><div class="${low?"low":""}"><b>${low}</b><span>заканчиваются (&lt;${LOW} г)</span></div></div>
+<p class="snap">${linked()?"Остатки — как в менеджере филаментов Bambu Studio на момент снимка. Катушки добавляются в Bambu Studio, а сюда попадают при обновлении склада.":"Нажмите на катушку, чтобы поменять остаток, слот AMS или удалить её."}</p>`+(S.length?groups.map(gn=>{
+  const it=S.filter(x=>x.group===gn).sort((a,b)=>a.g-b.g);const sum=it.reduce((a,x)=>a+x.g,0);
+  return `<div class="grp"><h3>${esc(gn)}<small>${it.length} ${sp(it.length)} · ${kg(sum)}</small></h3><div class="list">${it.map(x=>{
+   const q=q4(x),pct=clamp(x.g/10,0,100);
+   return `<div class="it${x.g<LOW?" lo":""}" data-id="${esc(x.id)}"><div class="sw" style="background:${esc(x.hex)}"></div><div><div class="nm">${esc(x.name)}${x.slot?`<span class="ams">AMS ${esc(x.slot)}</span>`:""}</div><div class="sub">${esc(x.vendor&&!/bambu|generic/i.test(x.vendor)?x.vendor+" · ":"")}${esc(x.line)} · ${x.code!=="—"?esc(x.code)+" · ":""}${esc(x.hex)}</div></div><div class="rmw"><div class="rem"><b>${x.g} г</b> / ${x.total||1000} г</div><div class="track"><i style="width:${clamp(x.g/(x.total||1000)*100,0,100)}%"></i></div></div><div class="rb"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="ed" data-edit="${esc(x.id)}">Изменить</button></div></div>`}).join("")}</div></div>`}).join(""):`<p class="empty">${linked()?"В менеджере филаментов Bambu пока нет катушек.":"Склад пуст. Нажмите «Добавить катушки»."}</p>`)+(linked()?"":`<p class="snap io"><button class="lk" id="exp">Скачать резервную копию</button> · <label class="lk">Загрузить из копии<input type="file" id="imp" accept="application/json,.json" hidden></label></p>`);
+}
+function refresh(){calc();stock();render()}
+let tmr;
+function toast(m,undo){const t=$("t");$("tm").textContent=m;$("tu").hidden=!undo;t.classList.toggle("btn",!!undo);t._u=undo;t.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("on"),undo?6000:1800)}
+function setSt(m){const e=$("sst");if(e)e.textContent=m}
+async function save(){
+ if(linked()){refresh();return toast("Склад берётся из Bambu Cloud — правьте катушки в Bambu Studio или Handy")}
+ refresh();
+ if(mode!=="server"){try{localStorage.setItem(KLS,JSON.stringify(S))}catch(e){}return}
+ let key="";try{key=localStorage.getItem(KKEY)||""}catch(e){}
+ if(!key)return keyDlg();
+ setSt("Сохраняю…");
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","X-Stock-Key":key},body:JSON.stringify({rev,items:S})});
+  if(r.status===401){try{localStorage.removeItem(KKEY)}catch(e){}return keyDlg("Ключ не подошёл, введите ещё раз.")}
+  if(r.status===409){const c=await r.json();rev=c.rev;upd=c.updated||"";S=c.items||S;refresh();return toast("Склад только что изменили с другого устройства. Загрузил свежие данные — повторите действие.")}
+  if(!r.ok)throw 0;const j=await r.json();rev=j.rev;upd=j.updated||"";stock()}
+ catch(e){setSt("Не удалось сохранить на сервер. Проверьте связь и повторите.")}
+}
+async function load(){
+ try{const r=await fetch("stock.json",{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(!j||!Array.isArray(j.items))return;
+  mode="snap";upd=j.updated||"";S=j.items.filter(x=>x&&typeof x==="object").map((x,i)=>enrich({id:String(x.id||"s"+i),group:String(x.group||x.line||"PLA"),line:String(x.line||x.group||""),name:String(x.name||""),code:String(x.code||"—"),hex:/^#[0-9a-f]{6}$/i.test(x.hex)?x.hex:"#888888",g:clamp(+x.g||0,0,5000),total:clamp(+x.total||1000,1,5000),slot:String(x.slot||"").slice(0,6),vendor:String(x.vendor||""),note:String(x.note||"")}));refresh()}catch(e){}
+}
+const M=$("mo"),MB=$("mob");
+function openM(h){MB.innerHTML=h;M.hidden=false;document.body.classList.add("mopen");const f=MB.querySelector("[autofocus]");if(f)setTimeout(()=>f.focus(),30)}
+function closeM(){M.hidden=true;document.body.classList.remove("mopen");MB.innerHTML=""}
+let pick=null,custom=false,keyRetry=false;
+const head=t=>`<div class="mh"><b>${t}</b><button class="x" data-close aria-label="Закрыть">✕</button></div>`;
+function addDlg(i){
+ pick=i!=null?ALL[i]:null;custom=false;
+ openM(head("Добавить на склад")+`<div id="pk"></div>
+<label class="fl" for="an">Сколько катушек</label><div class="stp"><button data-st="-1" aria-label="Меньше">−</button><input id="an" type="number" min="1" max="50" value="1" inputmode="numeric"><button data-st="1" aria-label="Больше">+</button></div>
+<label class="fl" for="ag">Вес каждой, г</label><input id="ag" type="number" min="0" max="5000" value="1000" inputmode="numeric">
+<p class="err" id="aerr"></p><div class="mf"><button data-close>Отмена</button><button class="pri" id="asave">Добавить</button></div>`);
+ drawPick();
+}
+function drawPick(){
+ const el=$("pk");
+ if(custom){el.innerHTML=`<label class="fl" for="cn">Название</label><input id="cn" placeholder="Например: Elegoo белый" autofocus>
+<div class="two"><div><label class="fl" for="cg">Группа</label><input id="cg" value="Generic PLA"></div><div><label class="fl" for="ch">Цвет</label><input id="ch" type="color" value="#888888"></div></div>
+<button class="lk" id="tobb">← Выбрать из каталога Bambu Lab</button>`;return}
+ if(pick){el.innerHTML=`<label class="fl">Филамент</label><div class="chip"><span class="sw" style="background:${pick.hex}"></span><div><div class="nm">${esc(pick.name)}${pick.code!=="—"?" · "+pick.code:""}</div><div class="sub">${esc(pick.line)} · ${esc(pick.en)}${own[pick.code]?` · уже есть ${own[pick.code].n} шт`:""}</div></div><button class="lk" id="repick">Другой</button></div>`;return}
+ el.innerHTML=`<label class="fl" for="aq">Филамент</label><input id="aq" type="search" placeholder="Номер или цвет: 16103, Jade White, золото" autocomplete="off" autofocus><div class="sug" id="sug"></div><button class="lk" id="tocu">Не Bambu Lab — ввести вручную</button>`;
+ sug("");
+}
+function sug(q){q=q.trim().toLowerCase();const r=(q?ALL.map((a,i)=>[a,i]).filter(([a])=>(a.code+" "+a.name+" "+a.en+" "+a.line).toLowerCase().includes(q)):ALL.map((a,i)=>[a,i]).filter(([a])=>own[a.code])).slice(0,8);
+ $("sug").innerHTML=(q?"":`<div class="sub">Ваши цвета — или начните вводить номер:</div>`)+(r.map(([a,i])=>`<button class="sg" data-pick="${i}"><span class="sw" style="background:${a.hex}"></span><span><b>${esc(a.name)}</b>${a.code!=="—"?" · "+a.code:""}<br><small>${esc(a.line)}${own[a.code]?` · есть ${own[a.code].n} шт`:""}</small></span></button>`).join("")||`<div class="sub">Ничего не нашлось. Попробуйте номер или «ввести вручную».</div>`)}
+function doAdd(){
+ const n=clamp(parseInt($("an").value)||0,1,50),g=clamp(parseInt($("ag").value)||0,0,5000);let base;
+ if(custom){const nm=$("cn").value.trim();if(!nm){$("aerr").textContent="Введите название";return}const gr=$("cg").value.trim()||"Generic PLA";base={group:gr,line:gr,name:nm,code:"—",hex:$("ch").value.toUpperCase()}}
+ else{if(!pick){$("aerr").textContent="Выберите цвет из списка";return}base={group:"Bambu Lab "+pick.line,line:pick.line,name:pick.en,code:pick.code,hex:pick.hex}}
+ for(let k=0;k<n;k++)S.push({id:uid(),...base,g,slot:""});
+ closeM();save();toast(`Добавлено: ${n} ${sp(n)} — ${base.name}`);
+}
+function editDlg(id){const x=S.find(s=>s.id===id);if(!x)return;
+ openM(`<div class="mh"><span class="sw" style="background:${esc(x.hex)}"></span><div style="flex:1;min-width:0"><b>${esc(x.name)}</b><div class="sub">${esc(x.line)}${x.code!=="—"?" · "+esc(x.code):""}</div></div><button class="x" data-close aria-label="Закрыть">✕</button></div>
+<label class="fl" for="eg">Остаток, г</label><input id="eg" type="number" min="0" max="5000" value="${x.g}" inputmode="numeric">
+<div class="row qk"><button data-dg="-50">−50</button><button data-dg="-100">−100</button><button data-dg="-250">−250</button><button data-set="1000">Полная</button></div>
+<label class="fl" for="es">Слот AMS</label><input id="es" value="${esc(x.slot)}" placeholder="Например A1 — пусто, если не в AMS" maxlength="6" autocomplete="off">
+<div class="mf"><button class="dang" id="edel">Удалить</button><button id="edup">+ Ещё такая же</button><button class="pri" id="esave">Сохранить</button></div>`);
+ M.dataset.id=id}
+function keyDlg(msg){
+ openM(head("Ключ для записи")+`<p class="snap" style="margin-top:4px">${msg?esc(msg)+" ":""}Это ключ, который вы задали в stock.php или в docker-compose (STOCK_TOKEN). Браузер запомнит ключ, вводить его нужно один раз на каждом устройстве.</p>
+<input id="kk" type="password" autocomplete="off" autofocus><div class="mf"><button data-close>Отмена</button><button class="pri" id="ksave">Сохранить склад</button></div>`)}
+function exportJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({items:S},null,1)],{type:"application/json"}));a.download="sklad-filament.json";document.body.appendChild(a);a.click();a.remove()}
+let only=false;
+let line=["all"],hue="all";
+try{const s=JSON.parse(localStorage.getItem("bbl")||"{}");if(s.line)line=s.line;if(s.hue)hue=s.hue}catch(e){}
+function bars(){
+ $("lines").innerHTML=`<button class="own" id="ownb" aria-pressed="${only}">✓ В наличии</button>`+[["all","Все линейки"],...L.map(l=>[l.id,l.n])].map(([id,n])=>`<button data-l="${id}" aria-pressed="${line.includes(id)}">${n}</button>`).join("");
+ $("hues").innerHTML=H.map(([id,n,c])=>`<button data-h="${id}" aria-pressed="${hue===id}">${c?`<span class="dot" style="background:${c}"></span>`:""}${n}</button>`).join("");
+}
+function render(){
+ const q=$("q").value.trim().toLowerCase();let total=0;
+ const html=L.filter(l=>line.includes("all")||line.includes(l.id)).map(l=>{
+  const cs=l.c.filter(x=>(hue==="all"||x[5]===hue||(hue==="m"&&l.id==="metal"))&&(!q||(x.join(" ")+" "+l.n).toLowerCase().includes(q))&&(!only||own[x[2]]));
+  total+=cs.length;if(!cs.length)return"";
+  return `<section><h2>${l.n}<small>${cs.length} из ${l.c.length} цветов</small></h2><p class="note">${l.d}</p><div class="g">${cs.map(x=>{
+   const clear=x[1]==="Clear";
+   const q=encodeURIComponent("Bambu Lab "+(x[2]==='—'?l.n+" "+x[1]:x[2]));
+   const o=own[x[2]];
+   return `<div class="c${o?" on":""}"><button class="cb" data-code="${x[2]==='—'?x[3]:x[2]}" aria-label="${esc(x[0])}, ${x[2]==='—'?x[3]:x[2]}, скопировать"><div class="s ${l.f}" style="background-color:${x[3]}${clear?";opacity:.5":""}">${o?`<span class="have">${o.n>1?o.n+" шт · ":""}${o.g} г</span>`:""}</div><div class="i"><div class="n">${esc(x[0])}</div><div class="e">${esc(x[1])}</div><div class="k"><span>${x[2]}</span><b>${clear?"прозрачный":x[3]}${x[4]?' <span class="ap">≈</span>':""}</b></div></div></button><div class="buy"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="pl" data-add="${x.i}" aria-label="Добавить ${esc(x[0])} на склад" title="Добавить на склад">+</button></div></div>`}).join("")}</div></section>`}).join("");
+ $("out").innerHTML=html||`<p class="empty">${only?"Таких катушек на складе нет. Снимите «В наличии» или другие фильтры.":"Ничего не найдено. Попробуйте другое слово или сбросьте фильтры."}</p>`;
+ $("cnt").textContent=`Показано цветов: ${total}`;
+ const act=(line.includes("all")?0:line.length)+(hue==="all"?0:1)+(only?1:0);
+ $("fc").textContent=act||"";
+ $("ok").textContent=`Показать ${total}`;
+ const ln=line.includes("all")?"Все линейки":L.filter(l=>line.includes(l.id)).map(l=>l.n).join(", ");
+ $("sum").textContent=`${total} цв. · ${only?"в наличии · ":""}${ln} · ${H.find(h=>h[0]===hue)[1]}`;
+ try{localStorage.setItem("bbl",JSON.stringify({line,hue}))}catch(e){}
+}
+const sheet=(o)=>{document.body.classList.toggle("open",o);$("fb").setAttribute("aria-expanded",o);if(o)$("fx").focus();else $("fb").focus()};
+$("scrim").addEventListener("click",()=>sheet(false));
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!M.hidden)closeM();else if(document.body.classList.contains("open"))sheet(false)});
+M.addEventListener("click",e=>{if(e.target===M)closeM()});
+document.addEventListener("input",e=>{if(e.target.id==="aq")sug(e.target.value)});
+document.addEventListener("change",e=>{if(e.target.id==="imp"&&e.target.files[0]){const f=e.target.files[0];f.text().then(t=>{const j=JSON.parse(t),it=Array.isArray(j)?j:j.items;if(!Array.isArray(it))throw 0;const old=S;S=it.filter(x=>x&&typeof x==="object").map(x=>({id:String(x.id||uid()),group:String(x.group||"Generic PLA"),line:String(x.line||x.group||""),name:String(x.name||"Без названия"),code:String(x.code||"—"),hex:/^#[0-9a-f]{6}$/i.test(x.hex)?x.hex:"#888888",g:clamp(+x.g||0,0,5000),slot:String(x.slot||"").slice(0,6)}));save();toast(`Загружено катушек: ${S.length}`,()=>{S=old;save()})}).catch(()=>toast("Не удалось прочитать файл"));e.target.value=""}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||M.hidden)return;const id=e.target.id;if(id==="an"||id==="ag"||id==="cn"){e.preventDefault();doAdd()}else if(id==="eg"||id==="es"){e.preventDefault();$("esave").click()}else if(id==="kk"){e.preventDefault();$("ksave").click()}else if(id==="ce"||id==="cc"||id==="ck"){e.preventDefault();cloudGo()}});
+document.addEventListener("click",e=>{
+ const row=e.target.closest(".it");if(row&&!e.target.closest("a,button")){if(!linked())editDlg(row.dataset.id);return}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="tu"){const u=$("t")._u;$("t").classList.remove("on");if(u)u();return}
+ if(b.hasAttribute("data-close")){closeM();return}
+ if(b.id==="addb")return addDlg(null);
+ if(b.id==="cref")return sync();
+ if(b.id==="cset")return cloudDlg();
+ if(b.id==="cgo")return cloudGo();
+ if(b.id==="cout"){api({action:"logout"},true).then(([c,j])=>{if(c===200){closeM();apply(j);toast("Bambu Cloud отключён")}else $("cerr").textContent=c===401?"Ключ сайта не подошёл":(j.message||"Не получилось")});return}
+ if(b.dataset.add!=null)return addDlg(+b.dataset.add);
+ if(b.dataset.edit)return editDlg(b.dataset.edit);
+ if(b.dataset.pick!=null){pick=ALL[+b.dataset.pick];return drawPick()}
+ if(b.id==="repick"){pick=null;return drawPick()}
+ if(b.id==="tocu"){custom=true;return drawPick()}
+ if(b.id==="tobb"){custom=false;return drawPick()}
+ if(b.dataset.st){const i=$("an");i.value=clamp((parseInt(i.value)||0)+(+b.dataset.st),1,50);return}
+ if(b.id==="asave")return doAdd();
+ if(b.dataset.dg){const i=$("eg");i.value=clamp((parseInt(i.value)||0)+(+b.dataset.dg),0,5000);return}
+ if(b.dataset.set){$("eg").value=b.dataset.set;return}
+ if(b.id==="esave"){const x=S.find(s=>s.id===M.dataset.id);if(x){x.g=clamp(parseInt($("eg").value)||0,0,5000);x.slot=$("es").value.trim().toUpperCase().slice(0,6)}closeM();save();return toast("Сохранено")}
+ if(b.id==="edup"){const x=S.find(s=>s.id===M.dataset.id);if(x)S.push({...x,id:uid(),g:1000,slot:""});closeM();save();return toast(`Добавлена ещё одна: ${x?x.name:""}`)}
+ if(b.id==="edel"){const i=S.findIndex(s=>s.id===M.dataset.id);if(i<0)return closeM();const [r]=S.splice(i,1);closeM();save();return toast(`Удалено: ${r.name}, ${r.g} г`,()=>{S.splice(i,0,r);save()})}
+ if(b.id==="ksave"){const k=$("kk").value.trim();if(!k)return;try{localStorage.setItem(KKEY,k)}catch(e){}closeM();return save()}
+ if(b.id==="exp")return exportJSON();
+ if(b.id==="fb")return sheet(true);
+ if(b.id==="fx"||b.id==="ok"){sheet(false);if(b.id==="ok")window.scrollTo({top:0});return}
+ if(b.id==="rs"){line=["all"];hue="all";only=false;bars();render();return}
+ if(b.id==="ownb"){only=!only;bars();render();return}
+ if(b.id==="tc"){history.replaceState(null,"",location.pathname+location.search);return view()}
+ if(b.id==="ts"){location.hash="sklad";return view()}
+ if(b.dataset.l){const id=b.dataset.l;if(id==="all")line=["all"];else{line=line.filter(x=>x!=="all");line=line.includes(id)?line.filter(x=>x!==id):[...line,id];if(!line.length)line=["all"]}bars();render()}
+ else if(b.dataset.h){hue=b.dataset.h;bars();render()}
+ else if(b.dataset.code){const h=b.dataset.code;
+  try{navigator.clipboard.writeText(h).then(()=>toast(`Скопировано: ${h}`),()=>toast(`Номер: ${h}`))}catch(err){toast(`Номер: ${h}`)}}
+});
+$("q").addEventListener("input",render);
+function view(){const st=location.hash==="#sklad";$("stock").hidden=!st;$("cat").hidden=st;$("tc").setAttribute("aria-selected",!st);$("ts").setAttribute("aria-selected",st)}
+addEventListener("hashchange",view);
+document.body.classList.add("cloud");calc();stock();bars();render();view();load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Старые файлы серверного варианта — не публикуем
+stock.php
+docker-compose.yml
+data.htaccess
+*.zip
+# Локальные настройки Claude
+.claude/settings.local.json
