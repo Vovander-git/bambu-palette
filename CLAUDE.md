@@ -26,12 +26,15 @@
 - Хостинг: **GitHub Pages** (адрес любой, например `https://<логин>.github.io/bambu-palette/`), должно нормально открываться с телефона. reg.ru-хостинг не используем.
 - Безопасность — главное. Никаких паролей от хостинга/reg.ru Claude не получает; доступ только к одному репозиторию.
 
+## Публикация (сделано 17.12.2026)
+- Репозиторий: https://github.com/Vovander-git/bambu-palette (публичный, ветка `main`). git/gh на компьютере уже авторизованы.
+- Сайт: https://vovander-git.github.io/bambu-palette/ — GitHub Pages из `main` / root, проверен на ширине 390px.
+- Скилл уже лежит в `.claude/skills/` и в конце коммитит и пушит `stock.json`.
+- Старые файлы серверного варианта (`stock.php`, `docker-compose.yml`, `data.htaccess`, `*.zip`) в `.gitignore`, в репозиторий не попадают.
+
 ## Следующие шаги
-1. Пользователь создаёт пустой **публичный** репозиторий `bambu-palette` на GitHub.
-2. Инициализировать git здесь, закоммитить `index.html`, `stock.json`, `README.md`, `.nojekyll`, `CLAUDE.md`, `.claude/`; запушить в `main`.
-3. Включить Pages: Settings → Pages → Deploy from a branch → `main` / root. Проверить сайт на телефоне (ширина ~390px).
-4. Обновить скилл: после записи `stock.json` — коммит «Склад: <дата>» и `git push`.
-5. Удалить старые файлы прошлого варианта (если пользователь согласен): `stock.php`, `docker-compose.yml`, `data.htaccess`, `bambu-palette-timeweb.zip`, `bambu-palette-docker.zip`; также `bambu-palette-static.zip` больше не нужен при GitHub Pages.
+1. Удалить старые файлы прошлого варианта с диска (если пользователь согласен).
+2. По желанию — вычистить из `index.html` неиспользуемые ветки (ручное редактирование, синхронизация через PHP).
 
 ## Оборудование и склад (для контекста)
 Принтер Bambu Lab P2S с AMS 2 Pro. Пользуется и сторонним филаментом Elegoo. На 17.12.2026 — 19 катушек, 13,4 кг.
