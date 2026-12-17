@@ -42,7 +42,7 @@ h2 small{font-size:14px;font-weight:400;color:var(--mute)}
 .buy a:hover{background:light-dark(#f3f1ed,#2b2723)}
 .buy a:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 .buy i{width:8px;height:8px;border-radius:50%;flex:none}
-.oz i{background:#005bff}.wb i{background:#cb11ab}
+.oz i{background:#005bff}.wb i{background:#cb11ab}.ali i{background:#e62e04}
 .c:hover .s{filter:brightness(1.05)}
 .s{height:86px;position:relative;border-bottom:1px solid var(--line)}
 .s.tr::after{content:"";position:absolute;inset:0;background:inherit;opacity:.75}
@@ -98,7 +98,7 @@ button.own[aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55
 .rb{display:flex;gap:6px}
 .rb a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;min-height:36px;padding:0 10px;display:inline-flex;align-items:center;gap:5px}
 .rb a i{width:8px;height:8px;border-radius:50%}
-.rb .oz i{background:#005bff}.rb .wb i{background:#cb11ab}
+.rb .oz i{background:#005bff}.rb .wb i{background:#cb11ab}.rb .ali i{background:#e62e04}
 @media(max-width:700px){
 .kpi{gap:8px}.kpi>*{padding:10px 11px}.kpi span{font-size:12px}
 .it{grid-template-columns:40px minmax(0,1fr) auto;padding:10px 12px}
@@ -161,7 +161,7 @@ input[type=color]{width:100%;height:44px;padding:4px;border-radius:12px;border:1
 .addb{min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;background:#1f9d55;border-color:#1f9d55;color:#fff}
 .sbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 12px}.sbar .snap{margin:0;flex:1 1 260px}
 .io{margin-top:20px}
-body.cloud .buy{grid-template-columns:1fr 1fr}body.cloud .buy .pl,body.cloud .ed{display:none}body.cloud .it{cursor:default}body.cloud .it:hover{background:none}
+body.cloud .buy{grid-template-columns:1fr 1fr}body.cloud .buy.b3{grid-template-columns:1fr 1fr 1fr}body.cloud .buy .pl,body.cloud .ed{display:none}body.cloud .it{cursor:default}body.cloud .it:hover{background:none}
 .addb:disabled{opacity:.6}
 .it{cursor:pointer}.it:hover{background:light-dark(#faf9f7,#27231f)}
 .ed{font-size:13px;min-height:36px;padding:0 10px;border-radius:10px;font-weight:600}
@@ -236,6 +236,7 @@ L.forEach(l=>{if(!l.b)l.b="bambu"});
 const BR={bambu:{lead:"Восемь линеек Bambu Lab: PLA Lite, Basic, Matte, металлики и три вида PETG. Нажмите на образец, чтобы скопировать его номер (например, 16103), или сразу найдите катушку на Ozon и Wildberries.",foot:'HEX — из официальных таблиц Bambu Lab, кроме PLA Lite и отмеченных <span class="ap">≈</span>: там оттенок примерный. Код — номер филамента Bambu. Матовые, шёлковые и полупрозрачные пластики вживую выглядят иначе, чем на экране. Состав линеек — на декабрь 2026, в России набор может быть меньше.'},
 elegoo:{lead:"Шесть линеек Elegoo: PLA, PLA+, Matte, Silk, Rapid PLA+ и Rapid PETG. Номеров у Elegoo нет — нажмите на образец, чтобы скопировать HEX (пригодится при добавлении катушки в Bambu Studio), или найдите катушку на Ozon и Wildberries.",foot:'Названия цветов — из официального магазина Elegoo (декабрь 2026). Elegoo не публикует HEX, поэтому все оттенки примерные <span class="ap">≈</span>, подобраны по названию. Если при добавлении катушки в Bambu Studio взять HEX отсюда, она подсветится в каталоге как «в наличии». В России набор цветов может быть меньше.'}};
 let brand=location.hash==="#elegoo"?"elegoo":"bambu";
+const ALI="https://aliexpress.ru/shop/5707?g=true&page=1&SearchText=";
 const H=[["all","Все оттенки",""],["m","Металлики","linear-gradient(135deg,#F4A925,#C8C8C8)"],["w","Белые, серые, чёрные","#9b9b9b"],["b","Бежевые и коричневые","#AE835B"],["r","Красные и розовые","#DE4343"],["o","Оранжевые и жёлтые","#FF9016"],["g","Зелёные","#00AE42"],["u","Голубые и синие","#0078BF"],["p","Фиолетовые","#5E43B7"]];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const $=id=>document.getElementById(id);
@@ -304,7 +305,7 @@ function stock(){
   const it=V.filter(x=>x.group===gn).sort((a,b)=>a.g-b.g);const sum=it.reduce((a,x)=>a+x.g,0);
   return `<div class="grp"><h3>${esc(gn)}<small>${it.length} ${sp(it.length)} · ${kg(sum)}</small></h3><div class="list">${it.map(x=>{
    const q=q4(x),pct=clamp(x.g/10,0,100);
-   return `<div class="it${x.g<LOW?" lo":""}" data-id="${esc(x.id)}"><div class="sw" style="background:${esc(x.hex)}"></div><div><div class="nm">${esc(x.name)}</div><div class="sub">${esc(x.vendor&&!/bambu|generic/i.test(x.vendor)?x.vendor+" · ":"")}${esc(x.line)} · ${x.code!=="—"?esc(x.code)+" · ":""}${esc(x.hex)}</div></div><div class="rmw"><div class="rem"><b>${x.g} г</b> / ${x.total||1000} г</div><div class="track"><i style="width:${clamp(x.g/(x.total||1000)*100,0,100)}%"></i></div></div><div class="rb"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="ed" data-edit="${esc(x.id)}">Изменить</button></div></div>`}).join("")}</div></div>`}).join(""):`<p class="empty">${linked()?"В менеджере филаментов Bambu пока нет катушек.":"Склад пуст. Нажмите «Добавить катушки»."}</p>`)+(linked()?"":`<p class="snap io"><button class="lk" id="exp">Скачать резервную копию</button> · <label class="lk">Загрузить из копии<input type="file" id="imp" accept="application/json,.json" hidden></label></p>`);
+   return `<div class="it${x.g<LOW?" lo":""}" data-id="${esc(x.id)}"><div class="sw" style="background:${esc(x.hex)}"></div><div><div class="nm">${esc(x.name)}</div><div class="sub">${esc(x.vendor&&!/bambu|generic/i.test(x.vendor)?x.vendor+" · ":"")}${esc(x.line)} · ${x.code!=="—"?esc(x.code)+" · ":""}${esc(x.hex)}</div></div><div class="rmw"><div class="rem"><b>${x.g} г</b> / ${x.total||1000} г</div><div class="track"><i style="width:${clamp(x.g/(x.total||1000)*100,0,100)}%"></i></div></div><div class="rb"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a>${/elegoo/i.test(x.vendor+" "+x.name)?`<a class="ali" href="${ALI}${encodeURIComponent(String(x.line||"PLA").replace(/^Generic /,""))}" target="_blank" rel="noopener" title="Официальный магазин Elegoo на AliExpress"><i></i>Ali</a>`:""}<button class="ed" data-edit="${esc(x.id)}">Изменить</button></div></div>`}).join("")}</div></div>`}).join(""):`<p class="empty">${linked()?"В менеджере филаментов Bambu пока нет катушек.":"Склад пуст. Нажмите «Добавить катушки»."}</p>`)+(linked()?"":`<p class="snap io"><button class="lk" id="exp">Скачать резервную копию</button> · <label class="lk">Загрузить из копии<input type="file" id="imp" accept="application/json,.json" hidden></label></p>`);
 }
 function refresh(){calc();stock();render()}
 let tmr;
@@ -386,7 +387,7 @@ function render(){
    const clear=/^(Clear|Translucent|Transparent)$/.test(x[1]);
    const q=encodeURIComponent(l.b==="elegoo"?l.s+" "+x[1].replace(/^(Matte|Silk) /,""):"Bambu Lab "+(x[2]==='—'?l.n+" "+x[1]:x[2]));
    const o=own[x[2]!=="—"?x[2]:"#"+x[3].slice(1).toUpperCase()];
-   return `<div class="c${o?" on":""}"><button class="cb" data-code="${x[2]==='—'?x[3]:x[2]}" aria-label="${esc(x[0])}, ${x[2]==='—'?x[3]:x[2]}, скопировать"><div class="s ${l.f}" style="background-color:${x[3]}${clear?";opacity:.5":""}">${o?`<span class="have">${o.n>1?o.n+" шт · ":""}${o.g} г</span>`:""}</div><div class="i"><div class="n">${esc(x[0])}</div><div class="e">${esc(x[1])}</div><div class="k"><span>${l.b==="elegoo"?"Elegoo":x[2]}</span><b>${clear?"прозрачный":x[3]}${x[4]?' <span class="ap">≈</span>':""}</b></div></div></button><div class="buy"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="pl" data-add="${x.i}" aria-label="Добавить ${esc(x[0])} на склад" title="Добавить на склад">+</button></div></div>`}).join("")}</div></section>`}).join("");
+   return `<div class="c${o?" on":""}"><button class="cb" data-code="${x[2]==='—'?x[3]:x[2]}" aria-label="${esc(x[0])}, ${x[2]==='—'?x[3]:x[2]}, скопировать"><div class="s ${l.f}" style="background-color:${x[3]}${clear?";opacity:.5":""}">${o?`<span class="have">${o.n>1?o.n+" шт · ":""}${o.g} г</span>`:""}</div><div class="i"><div class="n">${esc(x[0])}</div><div class="e">${esc(x[1])}</div><div class="k"><span>${l.b==="elegoo"?"Elegoo":x[2]}</span><b>${clear?"прозрачный":x[3]}${x[4]?' <span class="ap">≈</span>':""}</b></div></div></button><div class="buy${l.b==="elegoo"?" b3":""}"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a>${l.b==="elegoo"?`<a class="ali" href="${ALI}${encodeURIComponent(l.s.replace(/^Elegoo /,"")+" "+x[1].replace(/^(Matte|Silk) /,""))}" target="_blank" rel="noopener" title="Официальный магазин Elegoo на AliExpress"><i></i>Ali</a>`:""}<button class="pl" data-add="${x.i}" aria-label="Добавить ${esc(x[0])} на склад" title="Добавить на склад">+</button></div></div>`}).join("")}</div></section>`}).join("");
  $("out").innerHTML=html||`<p class="empty">${only?"Таких катушек на складе нет. Снимите «В наличии» или другие фильтры.":"Ничего не найдено. Попробуйте другое слово или сбросьте фильтры."}</p>`;
  $("cnt").textContent=`Показано цветов: ${total}`;
  const act=(line.includes("all")?0:line.length)+(hue==="all"?0:1)+(only?1:0);
