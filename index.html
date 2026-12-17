@@ -82,7 +82,17 @@ button.own[aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55
 .kpi .low b{color:var(--acc)}
 .snap{font-size:13px;color:var(--mute);margin:0 0 8px}
 .grp{margin-top:22px}
-.grp h3{font-size:18px;font-weight:800;margin:0 0 8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.grp h3{font-size:18px;font-weight:800;margin:0 0 8px}
+.gh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;border-radius:10px;padding:2px 0}
+.gh:focus-visible{outline:3px solid var(--acc)}
+.gh .chev{display:inline-block;width:18px;color:var(--mute);font-size:14px;transition:transform .15s}
+.grp.cl .gh .chev{transform:rotate(-90deg)}.grp.cl .list{display:none}.grp.cl h3{margin-bottom:0}
+.gh .dots{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.gh .dots i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}
+.stl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font-size:14px}
+.stl label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}.stl input{flex:none;width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:#1f9d55}
+.sps{display:flex;gap:6px;margin-top:5px}.sps>span{flex:1;min-width:0;max-width:90px}.sps .track{display:block;margin-top:0}.sps em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.sps .lo .track i{background:var(--acc)}.sps .lo em{color:var(--acc)}
+.cnt{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
 .grp h3 small{font-size:14px;font-weight:400;color:var(--mute)}
 .list{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .it{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(120px,220px) 240px;gap:6px 14px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
@@ -253,7 +263,7 @@ const LOW=300,KLS="bbl-stock",KKEY="bbl-key";
 const uid=()=>Math.random().toString(36).slice(2,10);
 const toObj=x=>({id:uid(),group:x[0],line:x[1],name:x[2],code:x[3],hex:x[4],g:x[5],slot:x[6]||"",vendor:x[7]||""});
 const ALL=[];L.forEach(l=>l.c.forEach(x=>{x.i=ALL.length;ALL.push({line:l.n,name:x[0],en:x[1],code:x[2],hex:x[3]})}));
-let SF="all",S=[],mode="local",rev=0,upd="",own={},API="api/stock",cloud=null;
+let SF="all",GRP=true,CL=[],S=[],mode="local",rev=0,upd="",own={},API="api/stock",cloud=null;
 S=SEED.map(toObj);mode="snap";upd="2026-12-17T17:16:00Z";
 const kg=g=>(g/1000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" кг";
 const sp=n=>n%10===1&&n%100!==11?"катушка":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"катушки":"катушек";
@@ -303,11 +313,15 @@ function stock(){
  const cl=mode==="server"?`<button class="lk" id="cset">${linked()?"Настройки Bambu Cloud":"Подключить Bambu Cloud"}</button>`:"";
  $("stw").innerHTML=`<div class="sbar">${act}<span class="snap" id="sst">${st}</span>${cl}</div>
 <div class="kpi"><button data-sf="all" aria-pressed="${SF=="all"}"><b>${S.length}</b><span>${sp(S.length)} · все</span></button><div><b>${kg(tot)}</b><span>общий остаток</span></div><button data-sf="low" class="${low?"low":""}" aria-pressed="${SF=="low"}"><b>${low}</b><span>заканчиваются (&lt;${LOW} г)</span></button></div>${SF=="low"?`<div class="sfn"><span class="snap">Показаны только заканчивающиеся катушки.</span><button class="lk" data-sf="all">← Показать все</button></div>`:""}
-<p class="snap">${linked()?"Остатки — как в менеджере филаментов Bambu Studio на момент снимка. Катушки добавляются в Bambu Studio, а сюда попадают при обновлении склада.":"Нажмите на катушку, чтобы поменять остаток, слот AMS или удалить её."}</p>`+(V.length?groups.map(gn=>{
-  const it=V.filter(x=>x.group===gn).sort((a,b)=>a.g-b.g);const sum=it.reduce((a,x)=>a+x.g,0);
-  return `<div class="grp"><h3>${esc(gn)}<small>${it.length} ${sp(it.length)} · ${kg(sum)}</small></h3><div class="list">${it.map(x=>{
-   const q=q4(x),pct=clamp(x.g/10,0,100);
-   return `<div class="it${x.g<LOW?" lo":""}" data-id="${esc(x.id)}"><div class="sw" style="background:${esc(x.hex)}"></div><div><div class="nm">${esc(x.name)}</div><div class="sub">${esc(x.vendor&&!/bambu|generic/i.test(x.vendor)?x.vendor+" · ":"")}${esc(x.line)} · ${x.code!=="—"?esc(x.code)+" · ":""}${esc(x.hex)}</div></div><div class="rmw"><div class="rem"><b>${x.g} г</b> / ${x.total||1000} г</div><div class="track"><i style="width:${clamp(x.g/(x.total||1000)*100,0,100)}%"></i></div></div><div class="rb"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a>${/elegoo/i.test(x.vendor+" "+x.name)?`<a class="ali" href="${ALI}${encodeURIComponent(String(x.line||"PLA").replace(/^Generic /,"")+(/elegoo/i.test(x.name)?"":" "+x.name))}" target="_blank" rel="noopener" title="Официальный магазин Elegoo на AliExpress"><i></i>Ali</a>`:""}<button class="ed" data-edit="${esc(x.id)}">Изменить</button></div></div>`}).join("")}</div></div>`}).join(""):`<p class="empty">${linked()?"В менеджере филаментов Bambu пока нет катушек.":"Склад пуст. Нажмите «Добавить катушки»."}</p>`)+(linked()?"":`<p class="snap io"><button class="lk" id="exp">Скачать резервную копию</button> · <label class="lk">Загрузить из копии<input type="file" id="imp" accept="application/json,.json" hidden></label></p>`);
+<p class="snap">${linked()?"Остатки — как в менеджере филаментов Bambu Studio на момент снимка. Катушки добавляются в Bambu Studio, а сюда попадают при обновлении склада.":"Нажмите на катушку, чтобы поменять остаток, слот AMS или удалить её."}</p><div class="stl"><label><input type="checkbox" id="grpck"${GRP?" checked":""}> Объединять одинаковые цвета</label>${groups.length>1&&SF!="low"?`<button class="lk" id="clall">${groups.every(g=>CL.includes(g))?"Развернуть все группы":"Свернуть все группы"}</button>`:""}</div>`+(V.length?groups.map(gn=>{
+  const it=V.filter(x=>x.group===gn);const sum=it.reduce((a,x)=>a+x.g,0);
+  const rows=[];const by={};it.forEach(x=>{const k=GRP?(x.code&&x.code!=="—"?x.code:String(x.hex).toUpperCase())+"|"+x.line+"|"+x.name:x.id;if(!by[k]){by[k]={x,s:[]};rows.push(by[k])}by[k].s.push(x)});
+  rows.forEach(r=>{r.s.sort((a,b)=>a.g-b.g);r.min=r.s[0].g;r.g=r.s.reduce((a,y)=>a+y.g,0)});rows.sort((a,b)=>a.min-b.min);
+  const cl=SF!="low"&&CL.includes(gn),dots=[...new Map(it.map(x=>[String(x.hex).toUpperCase(),x.hex])).values()].slice(0,16);
+  return `<div class="grp${cl?" cl":""}"><h3><button class="gh" data-grp="${esc(gn)}" aria-expanded="${!cl}"><span class="chev">▼</span>${esc(gn)}<small>${it.length} ${sp(it.length)} · ${kg(sum)}</small><span class="dots">${dots.map(h=>`<i style="background:${esc(h)}"></i>`).join("")}</span></button></h3><div class="list">${rows.map(R=>{
+   const x=R.x,n=R.s.length,q=q4(x),T=x.total||1000;
+   const rem=n>1?`<div class="rem"><b>${R.g} г</b> всего</div><div class="sps">${R.s.map(y=>`<span class="${y.g<LOW?"lo":""}"><span class="track"><i style="width:${clamp(y.g/(y.total||1000)*100,0,100)}%"></i></span><em>${y.g} г</em></span>`).join("")}</div>`:`<div class="rem"><b>${x.g} г</b> / ${T} г</div><div class="track"><i style="width:${clamp(x.g/T*100,0,100)}%"></i></div>`;
+   return `<div class="it${R.min<LOW?" lo":""}" data-id="${esc(x.id)}"><div class="sw" style="background:${esc(x.hex)}"></div><div><div class="nm">${esc(x.name)}${n>1?`<span class="cnt">× ${n}</span>`:""}</div><div class="sub">${esc(x.vendor&&!/bambu|generic/i.test(x.vendor)?x.vendor+" · ":"")}${esc(x.line)} · ${x.code!=="—"?esc(x.code)+" · ":""}${esc(x.hex)}</div></div><div class="rmw">${rem}</div><div class="rb"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a>${/elegoo/i.test(x.vendor+" "+x.name)?`<a class="ali" href="${ALI}${encodeURIComponent(String(x.line||"PLA").replace(/^Generic /,"")+(/elegoo/i.test(x.name)?"":" "+x.name))}" target="_blank" rel="noopener" title="Официальный магазин Elegoo на AliExpress"><i></i>Ali</a>`:""}<button class="ed" data-edit="${esc(x.id)}">Изменить</button></div></div>`}).join("")}</div></div>`}).join(""):`<p class="empty">${linked()?"В менеджере филаментов Bambu пока нет катушек.":"Склад пуст. Нажмите «Добавить катушки»."}</p>`)+(linked()?"":`<p class="snap io"><button class="lk" id="exp">Скачать резервную копию</button> · <label class="lk">Загрузить из копии<input type="file" id="imp" accept="application/json,.json" hidden></label></p>`);
 }
 function refresh(){calc();stock();render()}
 let tmr;
@@ -375,6 +389,8 @@ function exportJSON(){const a=document.createElement("a");a.href=URL.createObjec
 let only=false;
 let line=["all"],hue="all";
 try{const s=JSON.parse(localStorage.getItem("bbl")||"{}");if(s.line)line=s.line;if(s.hue)hue=s.hue}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("bbl-st")||"{}");if(typeof s.grp==="boolean")GRP=s.grp;if(Array.isArray(s.cl))CL=s.cl}catch(e){}
+const stSave=()=>{try{localStorage.setItem("bbl-st",JSON.stringify({grp:GRP,cl:CL}))}catch(e){}};
 line=line.filter(id=>id==="all"||L.some(l=>l.id===id&&l.b===brand));if(!line.length)line=["all"];
 function bars(){
  $("lines").innerHTML=`<button class="own" id="ownb" aria-pressed="${only}">✓ В наличии</button>`+[["all","Все линейки"],...L.filter(l=>l.b===brand).map(l=>[l.id,l.n])].map(([id,n])=>`<button data-l="${id}" aria-pressed="${line.includes(id)}">${n}</button>`).join("");
@@ -404,13 +420,15 @@ $("scrim").addEventListener("click",()=>sheet(false));
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!M.hidden)closeM();else if(document.body.classList.contains("open"))sheet(false)});
 M.addEventListener("click",e=>{if(e.target===M)closeM()});
 document.addEventListener("input",e=>{if(e.target.id==="aq")sug(e.target.value)});
-document.addEventListener("change",e=>{if(e.target.id==="imp"&&e.target.files[0]){const f=e.target.files[0];f.text().then(t=>{const j=JSON.parse(t),it=Array.isArray(j)?j:j.items;if(!Array.isArray(it))throw 0;const old=S;S=it.filter(x=>x&&typeof x==="object").map(x=>({id:String(x.id||uid()),group:String(x.group||"Generic PLA"),line:String(x.line||x.group||""),name:String(x.name||"Без названия"),code:String(x.code||"—"),hex:/^#[0-9a-f]{6}$/i.test(x.hex)?x.hex:"#888888",g:clamp(+x.g||0,0,5000),slot:String(x.slot||"").slice(0,6)}));save();toast(`Загружено катушек: ${S.length}`,()=>{S=old;save()})}).catch(()=>toast("Не удалось прочитать файл"));e.target.value=""}});
+document.addEventListener("change",e=>{if(e.target.id==="grpck"){GRP=e.target.checked;stSave();return stock()}if(e.target.id==="imp"&&e.target.files[0]){const f=e.target.files[0];f.text().then(t=>{const j=JSON.parse(t),it=Array.isArray(j)?j:j.items;if(!Array.isArray(it))throw 0;const old=S;S=it.filter(x=>x&&typeof x==="object").map(x=>({id:String(x.id||uid()),group:String(x.group||"Generic PLA"),line:String(x.line||x.group||""),name:String(x.name||"Без названия"),code:String(x.code||"—"),hex:/^#[0-9a-f]{6}$/i.test(x.hex)?x.hex:"#888888",g:clamp(+x.g||0,0,5000),slot:String(x.slot||"").slice(0,6)}));save();toast(`Загружено катушек: ${S.length}`,()=>{S=old;save()})}).catch(()=>toast("Не удалось прочитать файл"));e.target.value=""}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"||M.hidden)return;const id=e.target.id;if(id==="an"||id==="ag"||id==="cn"){e.preventDefault();doAdd()}else if(id==="eg"||id==="es"){e.preventDefault();$("esave").click()}else if(id==="kk"){e.preventDefault();$("ksave").click()}else if(id==="ce"||id==="cc"||id==="ck"){e.preventDefault();cloudGo()}});
 document.addEventListener("click",e=>{
  const row=e.target.closest(".it");if(row&&!e.target.closest("a,button")){if(!linked())editDlg(row.dataset.id);return}
  const b=e.target.closest("button");if(!b)return;
  if(b.id==="tu"){const u=$("t")._u;$("t").classList.remove("on");if(u)u();return}
  if(b.hasAttribute("data-close")){closeM();return}
+ if(b.dataset.grp!=null){const g=b.dataset.grp;CL=CL.includes(g)?CL.filter(z=>z!==g):[...CL,g];stSave();return stock()}
+ if(b.id==="clall"){const gs=[...new Set(S.map(x=>x.group))];CL=gs.every(g=>CL.includes(g))?[]:gs;stSave();return stock()}
  if(b.dataset.sf){SF=b.dataset.sf;stock();if(SF=="low")$("stw").querySelector(".kpi").scrollIntoView({block:"start",behavior:"smooth"});return}
  if(b.id==="addb")return addDlg(null);
  if(b.id==="cref")return sync();
