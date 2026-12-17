@@ -70,8 +70,13 @@ button.own[aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55
 .s .have{position:absolute;left:6px;top:6px;z-index:1;background:#1f9d55;color:#fff;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:999px}
 .c.on{border-color:#1f9d55;box-shadow:0 0 0 1px #1f9d55}
 #stock[hidden],#cat[hidden]{display:none!important}
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 8px}
-.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 8px}
+.kpi>*{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit}
+.kpi button{cursor:pointer;position:relative}.kpi button:hover{border-color:var(--mute)}
+.kpi button[aria-pressed=true]{border-color:var(--ink,#fff);box-shadow:inset 0 0 0 1px var(--ink,#fff)}
+.kpi button::after{content:"›";position:absolute;right:12px;top:10px;color:var(--mute);font-size:18px}
+.kpi button[aria-pressed=true]::after{content:"✓";font-size:14px;top:12px}
+.sfn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
 .kpi b{display:block;font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.1}
 .kpi span{font-size:13px;color:var(--mute)}
 .kpi .low b{color:var(--acc)}
@@ -95,7 +100,7 @@ button.own[aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55
 .rb a i{width:8px;height:8px;border-radius:50%}
 .rb .oz i{background:#005bff}.rb .wb i{background:#cb11ab}
 @media(max-width:700px){
-.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{gap:8px}.kpi>*{padding:10px 11px}.kpi span{font-size:12px}
 .it{grid-template-columns:40px minmax(0,1fr) auto;padding:10px 12px}
 .it .rb{grid-column:2/-1}
 .it .rmw{grid-column:3;grid-row:1}
@@ -230,7 +235,7 @@ const LOW=300,KLS="bbl-stock",KKEY="bbl-key";
 const uid=()=>Math.random().toString(36).slice(2,10);
 const toObj=x=>({id:uid(),group:x[0],line:x[1],name:x[2],code:x[3],hex:x[4],g:x[5],slot:x[6]||""});
 const ALL=[];L.forEach(l=>l.c.forEach(x=>{x.i=ALL.length;ALL.push({line:l.n,name:x[0],en:x[1],code:x[2],hex:x[3]})}));
-let S=[],mode="local",rev=0,upd="",own={},API="api/stock",cloud=null;
+let SF="all",S=[],mode="local",rev=0,upd="",own={},API="api/stock",cloud=null;
 S=SEED.map(toObj);mode="snap";upd="2026-12-17T17:16:00Z";
 const kg=g=>(g/1000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" кг";
 const sp=n=>n%10===1&&n%100!==11?"катушка":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"катушки":"катушек";
@@ -272,19 +277,19 @@ async function cloudGo(){
 function calc(){own={};S.forEach(x=>{if(x.code&&x.code!=="—"){const o=own[x.code]||(own[x.code]={n:0,g:0});o.n++;o.g+=x.g}})}
 function q4(x){return encodeURIComponent(x.code!=="—"?"Bambu Lab "+x.code:(/elegoo/i.test(x.name)?"Elegoo "+x.line:x.line+" "+x.name))}
 function stock(){
- const tot=S.reduce((a,x)=>a+x.g,0),low=S.filter(x=>x.g<LOW).length,ams=S.filter(x=>x.slot).length;
- const groups=[...new Set(S.map(x=>x.group))];
+ const tot=S.reduce((a,x)=>a+x.g,0),low=S.filter(x=>x.g<LOW).length;const V=SF=="low"?S.filter(x=>x.g<LOW):S;
+ const groups=[...new Set(V.map(x=>x.group))];
  $("tsn").textContent=S.length;
  const st=mode==="snap"?`Снимок из менеджера филаментов Bambu Studio${upd?` от ${new Date(upd).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}`:""}.`:linked()?`Из Bambu Cloud · ${esc(cloud.email||"")}${upd?` · обновлено ${ago(upd)}`:""}. Катушки добавляйте в Bambu Studio или Handy.`:mode==="server"?`Склад хранится на сервере и одинаков на всех устройствах${upd?` · обновлён ${ago(upd)}`:""}.`:`Изменения сохраняются только в этом браузере. Чтобы склад был общим для телефона и компьютера, разместите страницу вместе с серверной частью.`;
  const act=mode==="snap"?"":linked()?`<button class="addb" id="cref">↻ Обновить из Bambu Cloud</button>`:`<button class="addb" id="addb">+ Добавить катушки</button>`;
  const cl=mode==="server"?`<button class="lk" id="cset">${linked()?"Настройки Bambu Cloud":"Подключить Bambu Cloud"}</button>`:"";
  $("stw").innerHTML=`<div class="sbar">${act}<span class="snap" id="sst">${st}</span>${cl}</div>
-<div class="kpi"><div><b>${S.length}</b><span>${sp(S.length)}</span></div><div><b>${kg(tot)}</b><span>общий остаток</span></div><div><b>${ams}</b><span>сейчас в AMS</span></div><div class="${low?"low":""}"><b>${low}</b><span>заканчиваются (&lt;${LOW} г)</span></div></div>
-<p class="snap">${linked()?"Остатки — как в менеджере филаментов Bambu Studio на момент снимка. Катушки добавляются в Bambu Studio, а сюда попадают при обновлении склада.":"Нажмите на катушку, чтобы поменять остаток, слот AMS или удалить её."}</p>`+(S.length?groups.map(gn=>{
-  const it=S.filter(x=>x.group===gn).sort((a,b)=>a.g-b.g);const sum=it.reduce((a,x)=>a+x.g,0);
+<div class="kpi"><button data-sf="all" aria-pressed="${SF=="all"}"><b>${S.length}</b><span>${sp(S.length)} · все</span></button><div><b>${kg(tot)}</b><span>общий остаток</span></div><button data-sf="low" class="${low?"low":""}" aria-pressed="${SF=="low"}"><b>${low}</b><span>заканчиваются (&lt;${LOW} г)</span></button></div>${SF=="low"?`<div class="sfn"><span class="snap">Показаны только заканчивающиеся катушки.</span><button class="lk" data-sf="all">← Показать все</button></div>`:""}
+<p class="snap">${linked()?"Остатки — как в менеджере филаментов Bambu Studio на момент снимка. Катушки добавляются в Bambu Studio, а сюда попадают при обновлении склада.":"Нажмите на катушку, чтобы поменять остаток, слот AMS или удалить её."}</p>`+(V.length?groups.map(gn=>{
+  const it=V.filter(x=>x.group===gn).sort((a,b)=>a.g-b.g);const sum=it.reduce((a,x)=>a+x.g,0);
   return `<div class="grp"><h3>${esc(gn)}<small>${it.length} ${sp(it.length)} · ${kg(sum)}</small></h3><div class="list">${it.map(x=>{
    const q=q4(x),pct=clamp(x.g/10,0,100);
-   return `<div class="it${x.g<LOW?" lo":""}" data-id="${esc(x.id)}"><div class="sw" style="background:${esc(x.hex)}"></div><div><div class="nm">${esc(x.name)}${x.slot?`<span class="ams">AMS ${esc(x.slot)}</span>`:""}</div><div class="sub">${esc(x.vendor&&!/bambu|generic/i.test(x.vendor)?x.vendor+" · ":"")}${esc(x.line)} · ${x.code!=="—"?esc(x.code)+" · ":""}${esc(x.hex)}</div></div><div class="rmw"><div class="rem"><b>${x.g} г</b> / ${x.total||1000} г</div><div class="track"><i style="width:${clamp(x.g/(x.total||1000)*100,0,100)}%"></i></div></div><div class="rb"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="ed" data-edit="${esc(x.id)}">Изменить</button></div></div>`}).join("")}</div></div>`}).join(""):`<p class="empty">${linked()?"В менеджере филаментов Bambu пока нет катушек.":"Склад пуст. Нажмите «Добавить катушки»."}</p>`)+(linked()?"":`<p class="snap io"><button class="lk" id="exp">Скачать резервную копию</button> · <label class="lk">Загрузить из копии<input type="file" id="imp" accept="application/json,.json" hidden></label></p>`);
+   return `<div class="it${x.g<LOW?" lo":""}" data-id="${esc(x.id)}"><div class="sw" style="background:${esc(x.hex)}"></div><div><div class="nm">${esc(x.name)}</div><div class="sub">${esc(x.vendor&&!/bambu|generic/i.test(x.vendor)?x.vendor+" · ":"")}${esc(x.line)} · ${x.code!=="—"?esc(x.code)+" · ":""}${esc(x.hex)}</div></div><div class="rmw"><div class="rem"><b>${x.g} г</b> / ${x.total||1000} г</div><div class="track"><i style="width:${clamp(x.g/(x.total||1000)*100,0,100)}%"></i></div></div><div class="rb"><a class="oz" href="https://www.ozon.ru/search/?text=${q}" target="_blank" rel="noopener"><i></i>Ozon</a><a class="wb" href="https://www.wildberries.ru/catalog/0/search.aspx?search=${q}" target="_blank" rel="noopener"><i></i>WB</a><button class="ed" data-edit="${esc(x.id)}">Изменить</button></div></div>`}).join("")}</div></div>`}).join(""):`<p class="empty">${linked()?"В менеджере филаментов Bambu пока нет катушек.":"Склад пуст. Нажмите «Добавить катушки»."}</p>`)+(linked()?"":`<p class="snap io"><button class="lk" id="exp">Скачать резервную копию</button> · <label class="lk">Загрузить из копии<input type="file" id="imp" accept="application/json,.json" hidden></label></p>`);
 }
 function refresh(){calc();stock();render()}
 let tmr;
@@ -387,6 +392,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.id==="tu"){const u=$("t")._u;$("t").classList.remove("on");if(u)u();return}
  if(b.hasAttribute("data-close")){closeM();return}
+ if(b.dataset.sf){SF=b.dataset.sf;stock();if(SF=="low")$("stw").querySelector(".kpi").scrollIntoView({block:"start",behavior:"smooth"});return}
  if(b.id==="addb")return addDlg(null);
  if(b.id==="cref")return sync();
  if(b.id==="cset")return cloudDlg();
