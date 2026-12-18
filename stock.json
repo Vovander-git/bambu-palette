@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:16:00Z",
+ "updated": "2026-12-18T13:33:45Z",
  "source": "Bambu Studio — менеджер филаментов",
  "items": [
   {
@@ -131,7 +131,7 @@
    "name": "Black",
    "code": "30105",
    "hex": "#000000",
-   "g": 480,
+   "g": 490,
    "total": 1000,
    "slot": "A4",
    "vendor": "Bambu Lab",
@@ -146,18 +146,6 @@
    "g": 590,
    "total": 1000,
    "slot": "A3",
-   "vendor": "Bambu Lab",
-   "note": ""
-  },
-  {
-   "group": "Bambu Lab PLA Lite",
-   "line": "PLA Lite",
-   "name": "Red",
-   "code": "16200",
-   "hex": "#C6001A",
-   "g": 1000,
-   "total": 1000,
-   "slot": "",
    "vendor": "Bambu Lab",
    "note": ""
   },
@@ -188,6 +176,18 @@
   {
    "group": "Bambu Lab PLA Lite",
    "line": "PLA Lite",
+   "name": "Red",
+   "code": "16200",
+   "hex": "#C6001A",
+   "g": 940,
+   "total": 1000,
+   "slot": "A1",
+   "vendor": "Bambu Lab",
+   "note": ""
+  },
+  {
+   "group": "Bambu Lab PLA Lite",
+   "line": "PLA Lite",
    "name": "Orange",
    "code": "16301",
    "hex": "#FF671F",
@@ -203,7 +203,7 @@
    "name": "Blue",
    "code": "16601",
    "hex": "#004EA8",
-   "g": 470,
+   "g": 380,
    "total": 1000,
    "slot": "A2",
    "vendor": "Bambu Lab",
