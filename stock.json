@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:33:45Z",
+ "updated": "2026-12-18T14:40:45Z",
  "source": "Bambu Studio — менеджер филаментов",
  "items": [
   {
@@ -131,7 +131,7 @@
    "name": "Black",
    "code": "30105",
    "hex": "#000000",
-   "g": 490,
+   "g": 470,
    "total": 1000,
    "slot": "A4",
    "vendor": "Bambu Lab",
@@ -179,7 +179,7 @@
    "name": "Red",
    "code": "16200",
    "hex": "#C6001A",
-   "g": 940,
+   "g": 1000,
    "total": 1000,
    "slot": "A1",
    "vendor": "Bambu Lab",
