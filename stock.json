@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:25:02Z",
+ "updated": "2026-12-25T01:34:26Z",
  "source": "Bambu Studio — менеджер филаментов",
  "items": [
   {
@@ -8,7 +8,7 @@
    "name": "Brown",
    "code": "50.203.0310",
    "hex": "#8B5A3C",
-   "g": 714,
+   "g": 586,
    "total": 1000,
    "slot": "A1",
    "vendor": "Elegoo",
@@ -227,7 +227,7 @@
    "name": "Desert Tan",
    "code": "11401",
    "hex": "#E8DBB7",
-   "g": 1000,
+   "g": 850,
    "total": 1000,
    "slot": "A2",
    "vendor": "Bambu Lab",
